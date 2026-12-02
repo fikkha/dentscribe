@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DentScribe">
+<meta name="theme-color" content="#01113D">
+<title>DentScribe</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== ESMAA design tokens — change brand here ===== */
+:root{
+ --green:#2FA86B;--green-d:#1E8752;--blue:#427DFA;--yellow:#F5B800;--navy:#10213A;--gold:#F5B800;
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--r:18px;--rs:12px;
+ --bg:#F3F6F4;--card:#FFFFFF;--card2:#F1F5F3;--ink:#10213A;--muted:#55627A;--line:#DDE4E0;
+ --acc:#1C8A55;--acc-ink:#fff;--blue-t:#2459D6;--soft-g:#E3F3EA;--soft-b:#E6EEFF;--soft-y:#FFF8E1;--y-ink:#6B4E00;
+ --red:#C8333A;--shadow:0 1px 2px rgba(16,33,58,.05),0 4px 14px rgba(16,33,58,.07);
+ color-scheme:light;
+}
+:root.dark{
+ --bg:#0B1420;--card:#132233;--card2:#1A2C40;--ink:#EAF1F7;--muted:#A6B4C6;--line:#26384D;
+ --acc:#2FBF79;--acc-ink:#06210F;--blue-t:#8DB0FF;--soft-g:#123527;--soft-b:#16274A;--soft-y:#352B0B;--y-ink:#FFD866;
+ --red:#FF7A7F;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro","SF Arabic","Geeza Pro",Tahoma,sans-serif;overflow:hidden;overscroll-behavior:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wm{font-family:Montserrat,system-ui,sans-serif;font-weight:900;letter-spacing:.06em;direction:ltr;unicode-bidi:isolate;line-height:1}
+#app{max-width:480px;margin:0 auto;height:100dvh;position:relative;display:flex;flex-direction:column}
+
+/* logo */
+.logo{position:relative;aspect-ratio:1;border-radius:23%;overflow:hidden;background:var(--green);flex:none}
+.logo svg,.logo img{position:absolute;inset:0;width:100%;height:100%}
+.logo .sig{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.logo rect.b{transform-box:view-box}
+.eq rect.b{animation:eq var(--d,.9s) ease-in-out infinite alternate}
+@keyframes eq{0%{transform:scaleY(var(--a))}33%{transform:scaleY(var(--b))}66%{transform:scaleY(var(--c))}100%{transform:scaleY(var(--e))}}
+.settle rect.b{transition:transform .5s cubic-bezier(.2,1.2,.4,1);transform:scaleY(1)}
+
+/* splash */
+.splash{position:fixed;inset:0;z-index:500;background:linear-gradient(170deg,#F6FBF8,#E7F4EC);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s5);padding-bottom:12vh}
+:root.dark .splash{background:linear-gradient(170deg,#0E1E19,#0A1420)}
+.splash .logo{width:min(56vw,230px);box-shadow:0 22px 50px rgba(47,168,107,.25);animation:pop .5s cubic-bezier(.2,1.3,.4,1) both}
+.splash .wm{font-size:clamp(44px,15vw,64px);color:var(--navy);opacity:0;transform:translateY(8px);transition:.45s}
+:root.dark .splash .wm{color:#fff}
+.splash.named .wm{opacity:1;transform:none}
+.splash .tag{font-size:15px;color:var(--muted);opacity:0;transition:.45s .1s}
+.splash.named .tag{opacity:1}
+.byf{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;align-items:flex-start;gap:5px;font:800 12.5px/1 Montserrat,sans-serif;letter-spacing:.24em;color:var(--navy);direction:ltr}
+:root.dark .byf{color:#fff}
+.skip{position:absolute;top:calc(14px + env(safe-area-inset-top));inset-inline-end:14px;min-height:44px;padding:0 16px;border-radius:99px;background:var(--card);color:var(--muted);font-size:14px;box-shadow:var(--shadow)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+@keyframes up{from{transform:translateY(10px);opacity:0}}
+
+/* screens */
+.scr{flex:1;display:flex;flex-direction:column;gap:var(--s2);padding:calc(var(--s2) + env(safe-area-inset-top)) var(--s2) calc(86px + env(safe-area-inset-bottom));min-height:0}
+.scr.noTabs{padding-bottom:calc(var(--s2) + env(safe-area-inset-bottom))}
+.hdr{display:flex;align-items:center;gap:var(--s2);min-height:48px;padding:0 var(--s1)}
+.hdr h1{margin:0;font-size:20px;font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--card);box-shadow:var(--shadow);flex:none}
+.iconbtn[disabled]{opacity:.4}
+.btn{min-height:48px;border-radius:14px;padding:0 var(--s4);display:flex;align-items:center;justify-content:center;gap:var(--s2);font-weight:600;background:var(--acc);color:var(--acc-ink);width:100%}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn.blue{background:var(--blue);color:#fff}
+.btn[disabled]{opacity:.5}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow)}
+
+/* home bands */
+.home{gap:var(--s2)}
+.band{flex:1;min-height:0;border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2);position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(150deg,color-mix(in srgb,var(--h) 10%,transparent),transparent 60%);pointer-events:none}
+.band>*{position:relative;z-index:1}
+.bh{display:flex;align-items:center;gap:var(--s2);font-weight:700;font-size:16px}
+.bh .bd{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--h);color:var(--hi,#fff);flex:none}
+.bh .bd .ic{width:18px;height:18px}
+.bh small{font-weight:400;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bh .all{margin-inline-start:auto;font-size:13.5px;font-weight:600;color:var(--blue-t);min-height:32px;padding:0 var(--s1)}
+.top{flex:1;background:linear-gradient(160deg,#4CBC82,#2FA86B 55%,#23925B);color:#fff;flex-direction:row;align-items:center;justify-content:center;gap:var(--s3)}
+.top::after{display:none}
+.top .logo{height:72%;max-height:84px;width:auto;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.top .wm{font-size:clamp(34px,11vw,46px);text-shadow:0 2px 0 #1E8752,0 4px 10px rgba(0,0,0,.18)}
+.top .tt{display:flex;flex-direction:column;gap:6px}
+.top .tt small{font-size:13px;opacity:.85}
+.cont{display:flex;align-items:center;gap:var(--s3);flex:1;min-height:0}
+.cont .meta{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.cont .ti{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{height:8px;border-radius:9px;background:var(--card2);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--green);border-radius:9px}
+.cont .sm{font-size:13px;color:var(--muted)}
+.play{width:56px;height:56px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 8px 18px rgba(19,138,82,.35)}
+.play .ic{width:26px;height:26px}
+.row{flex:1;min-height:0;display:flex;gap:var(--s2);align-items:stretch}
+.row .sc{flex:1;display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none}
+.row .sc::-webkit-scrollbar{display:none}
+.tile{height:100%;max-height:110px;aspect-ratio:1;border-radius:14px;background:var(--card2);display:flex;flex-direction:column;justify-content:space-between;padding:var(--s2);text-align:start;flex:none;border:1px solid var(--line)}
+.tile b{font-size:13.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile small{font-size:11.5px;color:var(--muted)}
+.tile .ic{color:var(--h)}
+.tile.add{border:2px dashed color-mix(in srgb,var(--h) 55%,transparent);background:none;color:var(--h);align-items:center;justify-content:center;gap:4px;font-size:12.5px;font-weight:600}
+.empty{flex:1;display:flex;align-items:center;color:var(--muted);font-size:14px}
+.duo{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+.duo button{border-radius:14px;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:var(--s2);font-weight:600;font-size:15px;min-height:48px}
+.duo button .ic{color:var(--h)}
+.voiceq{flex:1;min-height:0;display:flex;align-items:center;gap:var(--s2);flex-wrap:nowrap}
+.voiceq .vn{flex:1;font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
+.chip{min-height:44px;min-width:48px;padding:0 10px;border-radius:12px;background:var(--card2);border:1.5px solid var(--line);font-weight:600;font-size:14px;direction:ltr}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root.dark .chip.on{background:#fff;color:var(--navy);border-color:#fff}
+
+/* tab bar */
+.tabs{position:fixed;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));margin:0 auto;max-width:464px;width:calc(100% - 16px);height:66px;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;border-radius:22px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(16,33,58,.16);border:1px solid var(--line)}
+.tabs button{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;color:var(--muted);font-weight:500}
+.tabs button.on{color:var(--acc)}
+.tabs .hm{width:62px;height:62px;margin:-30px auto 0;border-radius:50%;background:linear-gradient(160deg,#45B87E,#23925B);color:#fff;box-shadow:0 10px 22px rgba(35,146,91,.32);border:4px solid var(--bg)}
+.tabs .hm .ic{width:26px;height:26px}
+
+/* forms / pages */
+.panel{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--s2);padding:var(--s3)}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--muted)}
+.in{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);padding:0 var(--s3);font-size:16px;color:var(--ink);width:100%}
+textarea.in{flex:1;padding:var(--s3);resize:none;line-height:1.8;min-height:0}
+select.in{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:16px 50%,22px 50%;background-size:6px 6px;background-repeat:no-repeat}
+[dir=ltr] select.in{background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%}
+.note{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+.warn{background:var(--soft-y);color:var(--y-ink);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.6;display:flex;gap:8px;align-items:flex-start}
+.warn .ic{width:18px;height:18px;margin-top:2px}
+.ok{background:var(--soft-g);color:var(--acc);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.errbox{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red);border-radius:12px;padding:10px 12px;font-size:13.5px}
+
+/* import */
+.drop{flex:1;min-height:0;border:2px dashed color-mix(in srgb,var(--blue) 50%,transparent);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3);text-align:center;padding:var(--s4);background:var(--soft-b)}
+.drop .ic{width:44px;height:44px;color:var(--blue-t)}
+.drop b{font-size:18px}
+.bar2{height:10px;border-radius:9px;background:var(--card2);overflow:hidden}
+.bar2 i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.pglist{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;align-content:start;overflow:hidden}
+.pg{height:44px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;background:var(--card2);border:1.5px solid var(--line);line-height:1.2}
+.pg small{font-size:10px;color:var(--muted)}
+.pg.t{border-color:var(--green);color:var(--acc)}
+.pg.o{border-color:var(--blue);color:var(--blue-t)}
+.pg.x{border-color:var(--red);color:var(--red);border-style:dashed}
+.pg.w{opacity:.6}
+
+/* reader */
+.reader{padding-bottom:calc(var(--s2) + env(safe-area-inset-bottom))}
+.rmeta{display:flex;align-items:center;gap:var(--s2);font-size:13px;color:var(--muted);padding:0 var(--s1)}
+.rmeta .tag{padding:3px 10px;border-radius:99px;background:var(--soft-g);color:var(--acc);font-weight:600;font-size:12.5px}
+.rmeta .tag.t{background:var(--soft-b);color:var(--blue-t)}
+.rmeta .sp{margin-inline-start:auto;direction:ltr}
+.page{flex:1;min-height:0;padding:var(--s4) var(--s4);position:relative;overflow:hidden}
+.txt{font-size:var(--fs,19px);line-height:1.95;unicode-bidi:plaintext;white-space:normal}
+.txt p{margin:0 0 .55em;unicode-bidi:plaintext}
+.s{border-radius:6px;padding:1px 2px;transition:background .2s;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.s.cur{background:color-mix(in srgb,var(--yellow) 30%,transparent);box-shadow:inset 0 -2px 0 var(--yellow)}
+:root.dark .s.cur{background:color-mix(in srgb,var(--yellow) 30%,transparent);color:#fff}
+.measure{position:absolute;visibility:hidden;inset-inline:0;top:0;pointer-events:none}
+.failpg{display:flex;flex-direction:column;gap:var(--s3);align-items:flex-start}
+.pdots{display:flex;gap:4px;justify-content:center;align-items:center;min-height:10px}
+.pdots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.pdots i.on{background:var(--green);width:16px;border-radius:4px}
+.dock{border-radius:22px;padding:var(--s2) var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+.ctrls{display:flex;align-items:center;justify-content:space-between;gap:var(--s1)}
+.cb{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:var(--ink)}
+.cb[disabled]{opacity:.35}
+.cb.big{width:66px;height:66px;border-radius:50%;background:var(--acc);color:#fff;box-shadow:0 10px 22px rgba(19,138,82,.35)}
+.cb.big .ic{width:30px;height:30px}
+.spd{display:flex;align-items:center;gap:var(--s2);font-size:13px;color:var(--muted)}
+.spd input{flex:1;accent-color:var(--green);height:44px}
+.spd b{min-width:46px;text-align:center;color:var(--ink);direction:ltr}
+.vt{display:flex;gap:6px}
+.vt button{flex:1;min-height:40px;border-radius:12px;border:1.5px solid var(--line);font-size:13.5px;font-weight:600}
+.vt button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root.dark .vt button.on{background:#fff;color:var(--navy)}
+.vt button[disabled]{opacity:.45}
+
+/* library */
+.lib{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:var(--s2)}
+.doc{border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);padding:var(--s3);display:flex;flex-direction:column;gap:6px;text-align:start;position:relative;min-height:0;overflow:hidden}
+.doc .ty{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.doc .ty .ic{width:16px;height:16px;color:var(--blue-t)}
+.doc b{font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.doc .ft{margin-top:auto;display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}
+.doc .del{position:absolute;top:6px;inset-inline-end:6px;width:44px;height:44px;display:grid;place-items:center;color:var(--muted)}
+.doc .del .ic{width:18px;height:18px}
+.pager{display:flex;align-items:center;justify-content:center;gap:var(--s3);font-size:14px;color:var(--muted)}
+
+/* settings */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card2);padding:4px;border-radius:14px}
+.seg button{min-height:44px;border-radius:11px;font-weight:600;font-size:14px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.set{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--s3);padding:var(--s3)}
+.set .rowf{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+.opt3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.opt3 button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.opt3 button.on{border-color:var(--green);background:var(--soft-g);color:var(--acc)}
+.opt3 .ic{width:18px;height:18px}
+.lst{display:flex;flex-direction:column;gap:6px}
+.lst button{min-height:48px;border-radius:12px;background:var(--card2);display:flex;align-items:center;gap:var(--s2);padding:0 var(--s3);font-weight:500;text-align:start}
+.lst button .ic{width:20px;height:20px;color:var(--muted)}
+.lst button.danger{color:var(--red)}
+.lst button.danger .ic{color:var(--red)}
+.fkg-card{background:var(--card2)!important;border:0!important;border-radius:14px!important;margin:0!important}
+.fkg-card p{color:var(--muted)!important}
+.fkg-cb{display:flex;gap:8px}
+.fkg-sbtn{flex:1;min-height:44px;border-radius:12px;border:1.5px solid var(--line);font-weight:600;font-size:14px;background:var(--card)}
+.fkg-sbtn.pri{background:var(--green);border-color:var(--green);color:#fff}
+
+/* onboarding */
+.ob{gap:var(--s2)}
+.ob .band{flex:1}
+.ob .band p{margin:0;font-size:14px;color:var(--muted);line-height:1.65}
+.ob .band .ttl{font-size:18px;font-weight:700}
+.obnav{display:flex;gap:var(--s2)}
+.ntc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s4);text-align:center;padding:var(--s5)}
+.ntc .logo{width:110px}
+.ntc h2{margin:0;font-size:22px}
+.ntc p{margin:0;color:var(--muted);line-height:1.8;font-size:15px}
+
+/* sheet / dim / toast */
+.dim{position:fixed;inset:0;z-index:300;background:rgba(8,16,28,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;animation:fd .2s}
+.dim.mid{align-items:center;padding:var(--s4)}
+@keyframes fd{from{opacity:0}}
+.sheet{width:100%;max-width:480px;background:var(--card);border-radius:24px 24px 0 0;padding:var(--s4) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:var(--s3);animation:up .25s}
+.dim.mid .sheet{border-radius:24px;max-width:400px}
+.sheet h3{margin:0;font-size:19px}
+.sheet .logo{width:64px;align-self:center}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:600;background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;max-width:min(92vw,420px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:up .2s}
+:root.dark .toast{background:#fff;color:var(--navy)}
+
+@media (max-height:700px){
+ .band{padding:var(--s2) var(--s3)} .bh small{display:none} .top .tt small{display:none}
+ .txt{font-size:calc(var(--fs,19px) - 1px);line-height:1.85}
+ .cb.big{width:58px;height:58px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== laptop / iPad (incl. sideways) — phone layout unchanged ===== */
+@media (min-width:760px){
+ #app{max-width:1040px}
+ .scr{padding-inline:var(--s5);padding-top:calc(var(--s4) + env(safe-area-inset-top));padding-bottom:110px}
+ .home{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto;align-content:center;gap:var(--s3)}
+ .home .band{flex:none;padding:var(--s4)}
+ .home .row,.home .cont{flex:none;height:110px}
+ .home .duo{flex:none;height:110px}
+ .home .voiceq{flex:none;height:110px}
+ .home .top{height:140px}
+ .home .top{grid-column:1/-1}
+ .band{flex:none}
+ .tabs{max-width:640px;bottom:16px}
+ .panel,.set,.lib{width:100%;max-width:820px;margin:0 auto}
+ .hdr{width:100%;max-width:820px;margin:0 auto}
+ .lib{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)}
+ .reader{max-width:900px;width:100%;margin:0 auto}
+ .reader .page{padding:var(--s5) 48px}
+ .txt{--fs:21px}
+ .ob{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr)}
+ .ob .band:first-child,.ob .obnav{grid-column:1/-1}
+ .sheet{border-radius:24px;margin-bottom:24px}
+}
+/* FIKKHA login gate */
+html.fkg-on,html.fkg-on body{overflow:hidden}
+#fkg{position:fixed;inset:0;z-index:99999;background:#F6F8FC;color:#0A1A4F;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-family:inherit;transition:opacity .35s ease;color-scheme:light}
+#fkg.out{opacity:0;pointer-events:none}
+#fkg .fkg-bg{position:absolute;left:0;right:0;bottom:0;width:100%;height:58%;object-fit:cover;pointer-events:none;z-index:0}
+#fkg .fkg-in{position:relative;z-index:1;width:100%;max-width:440px;padding:calc(70px + env(safe-area-inset-top)) 22px calc(70px + env(safe-area-inset-bottom));box-sizing:border-box;display:flex;flex-direction:column;align-items:center;max-height:100%;overflow-y:auto}
+#fkg .fkg-lang{position:fixed;top:calc(16px + env(safe-area-inset-top));left:18px;z-index:2;height:44px;padding:0 20px;border-radius:999px;background:rgba(255,255,255,.92);border:1.5px solid #D6DCE8;color:#0A1A4F;font:700 17px/1 Montserrat,Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(10,26,79,.08)}
+#fkg .fkg-logo{width:min(62vw,250px);aspect-ratio:1;border-radius:24%;display:flex;align-items:center;justify-content:center;box-shadow:0 22px 50px rgba(10,26,79,.28),0 0 0 1px rgba(255,255,255,.6) inset;margin:0 0 34px;overflow:hidden;animation:fkgPop .55s cubic-bezier(.2,1.3,.4,1) both;transition:width .3s}
+#fkg .fkg-logo.sm{width:min(34vw,130px);margin-bottom:16px}
+@keyframes fkgPop{from{transform:scale(.7);opacity:0}}
+#fkg .fkg-opts{width:100%;display:flex;flex-direction:column;gap:14px;align-items:center}
+#fkg .fkg-btn{width:100%;max-width:400px;min-height:62px;border-radius:22px;border:2px solid #DCE2EC;background:#fff;color:#0A1A4F;font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 6px 18px rgba(10,26,79,.08);cursor:pointer;font-family:inherit}
+#fkg .fkg-btn svg{width:26px;height:26px;flex:none}
+#fkg .fkg-btn.pri{background:var(--fkg-acc,#1E3A8A);border-color:transparent;color:var(--fkg-ink,#fff);box-shadow:0 10px 24px color-mix(in srgb,var(--fkg-acc,#1E3A8A) 35%,transparent)}
+#fkg .fkg-btn[disabled]{opacity:.6}
+#fkg .fkg-note{margin:22px 4px 0;text-align:center;font-size:15.5px;line-height:1.75;color:#24304F;max-width:390px;text-shadow:0 1px 8px rgba(255,255,255,.9)}
+#fkg .fkg-t{margin:0 0 14px;font-size:22px;font-weight:800;text-align:center}
+#fkg .fkg-form{width:100%;max-width:400px;display:flex;flex-direction:column;gap:11px}
+#fkg .fkg-form label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:700;color:#34415F}
+#fkg .fkg-form input{height:54px;border-radius:16px;border:1.5px solid #D3DAE6;background:#fff;padding:0 14px;font-size:17px;color:#0A1A4F;outline:none;font-family:inherit}
+#fkg .fkg-form input:focus{border-color:var(--fkg-acc,#1E3A8A);box-shadow:0 0 0 3px color-mix(in srgb,var(--fkg-acc,#1E3A8A) 18%,transparent)}
+#fkg .fkg-form .fkg-btn{min-height:56px;font-size:17.5px}
+#fkg .fkg-err{margin:0;padding:9px 12px;border-radius:12px;background:#FDECEC;color:#B42318;font-size:14px;font-weight:600}
+#fkg .fkg-links{display:flex;justify-content:space-between;padding:2px 4px}
+#fkg .fkg-links button{background:none;border:0;color:#2F4FB8;font-size:15px;font-weight:700;padding:6px 2px;font-family:inherit}
+#fkg .fkg-by{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:0;right:0;z-index:1;display:flex;align-items:center;justify-content:center;gap:6px;font:800 13px/1 Montserrat,Inter,system-ui,sans-serif;letter-spacing:.24em;color:#0A1A4F;opacity:.75}
+.fkg-card{background:var(--card,#fff);border:1px solid var(--line,#E2E7F0);border-radius:18px;padding:12px 14px;margin:0 0 10px}
+.fkg-card b{font-size:15.5px}.fkg-card p{margin:5px 0 10px;font-size:14px;color:var(--muted,#5B6680)}
+.fkg-cb{display:flex;gap:8px}.fkg-sbtn{flex:1;height:44px;border-radius:14px;border:1.5px solid var(--line,#D6DCE8);background:var(--card2,#F1F4F9);color:var(--ink,#0A1A4F);font-weight:700;font-size:14.5px;font-family:inherit}
+.fkg-sbtn.pri{background:var(--fkg-acc,#1E3A8A);color:var(--fkg-ink,#fff);border-color:transparent}
+@media (max-height:700px){#fkg .fkg-logo{width:min(48vw,190px);margin-bottom:22px}#fkg .fkg-in{padding-top:calc(64px + env(safe-area-inset-top))}#fkg .fkg-note{font-size:14px;margin-top:14px}#fkg .fkg-btn{min-height:56px}}
+#fkg .fkg-by{left:50%;right:auto;transform:translateX(-50%);padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.88);opacity:1;box-shadow:0 4px 14px rgba(10,26,79,.12)}
+#fkg .fkg-note{background:rgba(255,255,255,.78);border-radius:16px;padding:10px 14px;text-shadow:none;color:#1B2440}
+
+#fkg,.fkg-sbtn.pri{--fkg-acc:#427DFA}
+#fkg .fkg-logo .logo{width:68%!important;height:68%!important}#fkg .fkg-logo .logo svg{width:100%;height:100%}
+
+#fkg .fkg-by{direction:ltr}
+
+.fkg-rem{flex-direction:row!important;align-items:center;gap:9px!important;font-size:13.5px!important;cursor:pointer;user-select:none;position:relative}
+.fkg-rem input{position:absolute;opacity:0;width:1px;height:1px}
+.fkg-rem .bx{width:22px;height:22px;border-radius:7px;border:2px solid color-mix(in srgb,var(--fkg-acc,#1E3A8A) 45%,#fff);background:#fff;display:grid;place-items:center;color:transparent;transition:.15s;flex:none}
+.fkg-rem .bx svg{width:15px;height:15px}
+.fkg-rem input:checked+.bx{background:var(--fkg-acc,#1E3A8A);border-color:var(--fkg-acc,#1E3A8A);color:var(--fkg-ink,#fff)}
+.fkg-rem input:focus-visible+.bx{outline:3px solid color-mix(in srgb,var(--fkg-acc,#1E3A8A) 45%,transparent);outline-offset:2px}
+
+
+#fkg,.fkg-sbtn.pri{--fkg-acc:#1C8A55}
+#fkg .fkg-logo{background:none!important;box-shadow:0 22px 50px rgba(11,94,55,.3)}
+#fkg .fkg-logo .logo{width:100%!important;height:100%!important;border-radius:0}
+#fkg .fkg-by{direction:ltr}
+#fkg .fkg-bg{-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
+.fkg-rem{flex-direction:row!important;align-items:center;gap:9px!important;font-size:13.5px!important;cursor:pointer;user-select:none;position:relative}
+.fkg-rem input{position:absolute;opacity:0;width:1px;height:1px}
+.fkg-rem .bx{width:22px;height:22px;border-radius:7px;border:2px solid color-mix(in srgb,var(--fkg-acc) 45%,#fff);background:#fff;display:grid;place-items:center;color:transparent;flex:none}
+.fkg-rem .bx svg{width:15px;height:15px}
+.fkg-rem input:checked+.bx{background:var(--fkg-acc);border-color:var(--fkg-acc);color:#fff}
+/* ===== DentScribe overrides on the FIKKHA shell ===== */
+:root{
+ --navy:#01113D;--navy2:#0A1F5C;--teal:#14D8C4;--teal-d:#0B8F84;--yellow:#F3A701;--gold:#F5B800;
+ --bg:#F1F4F9;--card:#FFFFFF;--card2:#EEF2F8;--ink:#0B1638;--muted:#57627C;--line:#DAE1EC;
+ --acc:#0B8F84;--acc-ink:#fff;--blue:#0B8F84;--blue-t:#08766D;--green:#14D8C4;--soft-g:#DCF6F2;--soft-b:#E4EAF8;--soft-y:#FFF3DA;--y-ink:#6E4A00;
+ --red:#C8333A;
+}
+:root.dark{
+ --bg:#060E24;--card:#0F1B3A;--card2:#16244A;--ink:#EAF0FA;--muted:#A3B0C8;--line:#243560;
+ --acc:#22D3C5;--acc-ink:#03201D;--blue:#22D3C5;--blue-t:#6FE7DC;--soft-g:#0C3533;--soft-b:#16244A;--soft-y:#33270A;--y-ink:#FFD27A;--red:#FF7A7F;
+}
+.wm{font-family:Montserrat,system-ui,sans-serif;font-weight:800;letter-spacing:-.01em}
+.wm i{font-style:normal;color:var(--yellow)}
+.wm b{font-weight:800;color:#fff}
+.logo{background:var(--navy);border-radius:20%}
+.logo svg{position:absolute;inset:0;width:100%;height:100%}
+.eq .wb{animation:wv .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.eq .wb:nth-child(2){animation-delay:-.25s}.eq .wb:nth-child(3){animation-delay:-.5s}.eq .wb:nth-child(4){animation-delay:-.15s}.eq .wb:nth-child(5){animation-delay:-.4s}
+@keyframes wv{from{transform:scaleY(.45)}to{transform:scaleY(1.08)}}
+.draw .ar{stroke-dasharray:80;stroke-dashoffset:80;animation:dr .5s .9s ease-out forwards}
+.draw .ln{stroke-dasharray:100;stroke-dashoffset:100;animation:dr .45s ease-out forwards}
+.draw .ln:nth-child(1){animation-delay:1.25s}.draw .ln:nth-child(2){animation-delay:1.45s}.draw .ln:nth-child(3){animation-delay:1.65s}
+@keyframes dr{to{stroke-dashoffset:0}}
+.splash{background:radial-gradient(120% 80% at 50% 30%,#0C2263,#01113D 70%)}
+:root.dark .splash{background:radial-gradient(120% 80% at 50% 30%,#0C2263,#01091F 70%)}
+.splash .logo{box-shadow:0 24px 60px rgba(20,216,196,.18),0 0 0 1px rgba(255,255,255,.08)}
+.splash .wm{color:#fff}
+.splash .tag{color:#BFD0EE}
+.splash .byf{color:#fff}
+.splash .skip{background:rgba(255,255,255,.12);color:#fff;box-shadow:none}
+.top{background:linear-gradient(160deg,#10297A,#01113D 62%,#010A28)}
+.top .wm{text-shadow:none}
+.top .logo{box-shadow:0 8px 20px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.1)}
+.tabs .hm{background:linear-gradient(160deg,#16C9B6,#0B8F84)}
+.tabs button.on{color:var(--acc)}
+.play{background:linear-gradient(160deg,#16C9B6,#0B8F84)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--card2);color:var(--muted)}
+.pill.live{background:var(--soft-g);color:var(--acc)}
+.pill.demo{background:var(--soft-y);color:var(--y-ink)}
+.pill.draft{background:var(--soft-b);color:var(--blue-t)}
+.pill.rev{background:var(--soft-g);color:var(--acc)}
+.pill.err{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.pill.busy{background:var(--soft-y);color:var(--y-ink)}
+.pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
+/* record band on home */
+.recb{flex:1;min-height:0;display:flex;align-items:center;gap:var(--s3)}
+.recb .meta{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.recb .meta b{font-size:17px}
+.recb .meta small{font-size:13px;color:var(--muted)}
+.mic{width:60px;height:60px;border-radius:50%;background:linear-gradient(160deg,#16C9B6,#0B8F84);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 8px 20px rgba(11,143,132,.35)}
+.mic .ic{width:26px;height:26px}
+.tile .st{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%}
+.tile.cs b{white-space:nowrap;display:block}
+.tile.cs b{font-family:Montserrat,sans-serif;font-weight:800;font-size:14px}
+.eod{flex:1;min-height:0;display:flex;align-items:center;gap:var(--s3)}
+.eod .nums{flex:1;display:flex;gap:var(--s3)}
+.eod .nums div{display:flex;flex-direction:column;line-height:1.2}
+.eod .nums b{font:800 22px/1.1 Montserrat,sans-serif}
+.eod .nums small{font-size:12px;color:var(--muted)}
+.eod .btn{width:auto;flex:none;background:var(--yellow);color:#2A1C00}
+/* record screen */
+.recs{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s4);padding:var(--s4);text-align:center}
+.bigrec{width:min(46vw,190px);aspect-ratio:1;border-radius:50%;background:linear-gradient(160deg,#16C9B6,#0B8F84);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:17px;box-shadow:0 18px 40px rgba(11,143,132,.35),0 0 0 10px color-mix(in srgb,var(--teal) 16%,transparent)}
+.bigrec .ic{width:44px;height:44px}
+.bigrec.on{background:linear-gradient(160deg,#E5484D,#B42330);box-shadow:0 18px 40px rgba(180,35,48,.35),0 0 0 10px rgba(229,72,77,.16);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 18px 40px rgba(180,35,48,.35),0 0 0 20px rgba(229,72,77,.08)}}
+.timer{font:800 34px/1 Montserrat,sans-serif;direction:ltr;letter-spacing:.02em}
+.lvl{display:flex;gap:5px;align-items:center;height:44px}
+.lvl i{width:7px;border-radius:4px;background:var(--yellow);height:8px;transition:height .08s}
+.recs .in{max-width:360px;text-align:center}
+.recs .note{max-width:380px}
+/* case screen */
+.cbar{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 var(--s1)}
+.cbar::-webkit-scrollbar{display:none}
+.cbar button{flex:none;min-height:40px;padding:0 12px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600}
+.cbar button .ic{width:17px;height:17px}
+.cbar button.danger{color:var(--red)}
+.notebox{flex:1;min-height:0;overflow-y:auto;padding:var(--s2);display:flex;flex-direction:column;gap:6px;-webkit-overflow-scrolling:touch}
+.sec{background:var(--card2);border-radius:14px;padding:8px 10px;border:1.5px solid transparent;direction:ltr;text-align:left}
+.sec:focus-within{border-color:var(--acc);background:var(--card)}
+.sec h4{margin:0 0 2px;font:700 12.5px/1.35 "Readex Pro",sans-serif;color:var(--acc);display:flex;gap:6px}
+.sec h4 span{font-family:Montserrat,sans-serif;font-weight:800;color:var(--yellow)}
+.sec textarea{width:100%;border:0;background:transparent;resize:none;font:15px/1.55 "Readex Pro",system-ui,sans-serif;color:var(--ink);padding:0;outline:none;min-height:24px;overflow:hidden;display:block}
+.sec textarea::placeholder{color:var(--muted);opacity:.7}
+.sec .ar{font-size:12px;color:var(--red);margin-top:2px}
+.cfoot{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+.lab{display:flex;gap:var(--s2);align-items:center;padding:0 var(--s1)}
+.lab .in{min-height:42px;font-size:14.5px;flex:1;width:auto}
+.lab .pill{flex:none}
+.banner{border-radius:14px;padding:9px 12px;font-size:13.5px;line-height:1.6;display:flex;gap:8px;align-items:flex-start}
+.banner .ic{width:18px;height:18px;margin-top:2px}
+.banner.demo{background:var(--soft-y);color:var(--y-ink)}
+.banner.busy{background:var(--soft-b);color:var(--blue-t)}
+.banner.err{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:sp .8s linear infinite;flex:none;margin-top:2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* cases grid */
+.daynav{display:flex;align-items:center;justify-content:center;gap:var(--s3);font-weight:600}
+.daynav span{min-width:150px;text-align:center}
+.cgrid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:var(--s2)}
+.cc{border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);padding:var(--s3);display:flex;flex-direction:column;gap:5px;text-align:start;min-height:0;overflow:hidden;position:relative}
+.cc .n{font:800 17px/1.2 Montserrat,sans-serif;direction:ltr}
+.cc .lb{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc .cp{font-size:12.5px;color:var(--ink);direction:ltr;text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:.85}
+.cc .ft{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:var(--muted)}
+.cc.add{border:2px dashed color-mix(in srgb,var(--acc) 50%,transparent);background:none;box-shadow:none;align-items:center;justify-content:center;color:var(--acc);font-weight:700}
+.cc.add .ic{width:30px;height:30px}
+/* export */
+.xl{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:var(--s2)}
+.xr{display:flex;align-items:center;gap:var(--s2);background:var(--card2);border-radius:14px;padding:6px 8px 6px 6px}
+.xr .ck{width:44px;height:44px;display:grid;place-items:center;flex:none}
+.xr .ck span{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;color:transparent;background:var(--card)}
+.xr .ck.on span{background:var(--acc);border-color:var(--acc);color:#fff}
+.xr .ck .ic{width:16px;height:16px}
+.xr .mt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.xr .mt b{font:800 15px/1.2 Montserrat,sans-serif;direction:ltr;text-align:start}
+.xr .mt small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xr .ib{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--card);color:var(--acc);flex:none}
+.xr .ib .ic{width:19px;height:19px}
+.xr .ib[disabled]{opacity:.35}
+.xbtns{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+.btn.yel{background:var(--yellow);color:#2A1C00}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:48px;border-radius:12px;background:var(--card2);padding:0 var(--s3);font-weight:500;font-size:14.5px;text-align:start}
+.tog .sw{width:46px;height:28px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:.2s}
+.tog .sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.2s}
+.tog.on .sw{background:var(--acc)}
+.tog.on .sw::after{inset-inline-start:21px}
+.svc{display:flex;align-items:center;gap:var(--s2);flex:1;min-height:0}
+.svc .sm{flex:1;font-size:13.5px;color:var(--muted);line-height:1.5}
+.set{overflow-y:auto}
+#fkg,.fkg-sbtn.pri{--fkg-acc:#0B8F84}
+#fkg .fkg-logo{background:none!important;box-shadow:0 22px 50px rgba(1,17,61,.3)}
+#fkg .fkg-logo .logo{width:100%!important;height:100%!important;border-radius:0}
+@media (max-height:700px){.bigrec{width:min(40vw,150px)}.timer{font-size:28px}}
+@media (min-width:760px){
+ .home .recb,.home .eod,.home .svc{flex:none;height:110px}
+ .cgrid{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);width:100%;max-width:980px;margin:0 auto}
+ .daynav{width:100%;max-width:980px;margin:0 auto}
+ .casev{width:100%;max-width:980px;margin:0 auto}
+ .casev .notebox{direction:ltr;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:8px}
+ .casev .notebox .sec:first-child{grid-column:1/-1}
+ .xpv{width:100%;max-width:820px;margin:0 auto}
+ .recs{max-width:820px;width:100%;margin:0 auto}
+}
+
+</style>
+</head>
+<body>
+<div id="app" aria-live="off"></div>
+<script>
+(function(){
+'use strict';
+/* ---------- brand ---------- */
+const API_DEFAULT='https://dentscribe.dentistalfahad.workers.dev';
+const NAVY='#01113D',TEAL='#14D8C4',YEL='#F3A701';
+function LOGO(opt){opt=opt||{};
+ return `<div class="logo ${opt.cls||''}" role="img" aria-label="DentScribe"><svg viewBox="0 0 480 480" aria-hidden="true"><rect width="480" height="480" fill="${NAVY}"/>
+<path d="M346 136C332 98 298 78 262 82C246 84 236 91 228 101C210 84 172 74 130 84C72 98 44 148 54 206C64 264 92 306 110 352C120 380 142 380 152 354L180 302C188 288 204 288 212 302L240 374C250 398 274 396 282 372L300 322" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="${YEL}"><rect class="wb" x="103" y="214" width="13" height="36" rx="6.5"/><rect class="wb" x="128" y="194" width="13" height="76" rx="6.5"/><rect class="wb" x="153" y="166" width="13" height="132" rx="6.5"/><rect class="wb" x="178" y="194" width="13" height="76" rx="6.5"/><rect class="wb" x="203" y="214" width="13" height="36" rx="6.5"/></g>
+<path class="ar" d="M226 232H264M250 218l14 14-14 14" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M292 148H384L420 184V306Q420 322 404 322H292Q276 322 276 306V164Q276 148 292 148Z" fill="${NAVY}" stroke="#fff" stroke-width="13" stroke-linejoin="round"/>
+<path d="M382 150V174Q382 186 394 186H418" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+<g stroke="${TEAL}" stroke-width="16" stroke-linecap="round"><path class="ln" d="M302 214H394"/><path class="ln" d="M302 244H394"/><path class="ln" d="M302 274H376"/></g></svg></div>`}
+const WM='<span class="wm"><b>Dent</b><i>Scribe</i></span>';
+const FSIG='<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2 8V2h6" stroke="#F5B800" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* ---------- icons (Lucide, ISC) ---------- */
+const P={
+ home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ cases:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+ mic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>',
+ stop:'<rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor" stroke="none"/>',
+ pdf:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h8M8 17h5"/>',
+ gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+ play:'<path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="currentColor" stroke="none"/>',
+ pause:'<rect x="6" y="4" width="4" height="16" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1.2" fill="currentColor" stroke="none"/>',
+ redo:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+ spark:'<path d="M9.94 14.06 4 20M14 4l1.5 3.5L19 9l-3.5 1.5L14 14l-1.5-3.5L9 9l3.5-1.5z"/>',
+ next:'<path d="m15 18-6-6 6-6"/>', prev:'<path d="m9 18 6-6-6-6"/>',
+ back:'<path d="M5 12h14M12 5l7 7-7 7"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ trash:'<path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+ share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/>',
+ down:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+ moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+ auto:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+ info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+ alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>', x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+ data:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/>',
+ film:'<rect x="2" y="2" width="20" height="20" rx="2.5"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/>',
+ server:'<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/>',
+ text:'<path d="M17 6.1H3M21 12.1H3M15.1 18H3"/>',
+ edit:'<path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+ cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'
+};
+const ic=(n,c)=>`<svg class="ic${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
+
+/* ---------- note sections (clinic format) ---------- */
+const SEC=[['s1','Medical History, See Alert, Update'],['s2','Chief Complaint, H/C and Dental History'],['s3','Clinical Examination, EOE and IOE'],['s4','Special Investigation, X/Rays'],['s5','Diagnosis of C/C and Other Findings'],['s6','Treatment and Referrals'],['s7','N/V and Recommendations']];
+const emptyNote=()=>Object.fromEntries(SEC.map(s=>[s[0],'']));
+const noteFilled=n=>n&&SEC.some(s=>(n[s[0]]||'').trim());
+
+/* ---------- state ---------- */
+const KEY='dentscribe_v1';
+const DEF={v:1,name:'',seen:{notice:false,about:false,name:false},set:{ui:'ar',theme:'auto',api:API_DEFAULT,keepAudio:false,dentist:'',clinic:''},cases:[]};
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'));S.set=Object.assign({},DEF.set,S.set||{});S.seen=Object.assign({},DEF.seen,S.seen||{});if(!Array.isArray(S.cases))S.cases=[]}catch(e){S=JSON.parse(JSON.stringify(DEF))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast(T('مساحة التخزين امتلأت — احذف حالات قديمة','Storage is full — delete old cases'));return false}}
+const T=(a,e)=>S.set.ui==='en'?e:a;
+const es=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const app=document.getElementById('app');
+let route='home',curId=null,setTab='general',splashOn=true,viewDay=null,casePage=0,recTarget=null;
+const dayKey=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const today=()=>dayKey();
+const dayCases=k=>S.cases.filter(c=>c.day===(k||today())).sort((a,b)=>a.n-b.n);
+const getCase=id=>S.cases.find(c=>c.id===id)||null;
+function fmtDay(k){const [y,m,d]=k.split('-').map(Number);const dt=new Date(y,m-1,d);
+ const t=today();if(k===t)return T('اليوم','Today');
+ try{return dt.toLocaleDateString(S.set.ui==='en'?'en-GB':'ar-KW',{weekday:'short',day:'numeric',month:'short'})}catch(e){return k}}
+const fmtTime=ts=>{try{return new Date(ts).toLocaleTimeString(S.set.ui==='en'?'en-GB':'ar-KW',{hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
+const fmtDur=s=>{s=Math.round(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const STAT={new:['جديدة','New',''],recorded:['مسجّلة','Recorded','busy'],processing:['جاري التحويل','Processing','busy'],draft:['مسودة','Draft','draft'],reviewed:['تمت المراجعة','Reviewed','rev'],error:['خطأ','Error','err']};
+const pill=c=>{const s=STAT[c.status]||STAT.new;return `<span class="pill ${s[2]}"><i></i>${T(s[0],s[1])}</span>${c.demo?`<span class="pill demo">${T('تجريبي','Demo')}</span>`:''}`};
+
+/* ---------- theme / lang ---------- */
+const mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+function applyPrefs(){const r=document.documentElement;r.lang=S.set.ui;r.dir=S.set.ui==='en'?'ltr':'rtl';
+ const dark=S.set.theme==='dark'||(S.set.theme==='auto'&&mq&&mq.matches);r.classList.toggle('dark',!!dark);
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#060E24':'#01113D'}
+mq&&mq.addEventListener&&mq.addEventListener('change',()=>{applyPrefs()});
+
+/* ---------- audio store (IndexedDB) ---------- */
+let dbp=null;function db(){if(dbp)return dbp;dbp=new Promise((res,rej)=>{const r=indexedDB.open('dentscribe',1);r.onupgradeneeded=()=>r.result.createObjectStore('audio');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return dbp}
+async function audioPut(id,blob){const d=await db();return new Promise((res,rej)=>{const t=d.transaction('audio','readwrite');t.objectStore('audio').put(blob,id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+async function audioGet(id){try{const d=await db();return await new Promise(res=>{const r=d.transaction('audio').objectStore('audio').get(id);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}catch(e){return null}}
+async function audioDel(id){try{const d=await db();await new Promise(res=>{const t=d.transaction('audio','readwrite');t.objectStore('audio').delete(id);t.oncomplete=res;t.onerror=res})}catch(e){}}
+
+/* ---------- service adapters ----------
+   SVC talks only to OUR server (Cloudflare Worker). The worker holds the keys and picks the providers
+   (speech-to-text: Azure / OpenAI · note: Anthropic / OpenAI). Swap providers there, not here. */
+const SVC={state:'checking',stt:null,note:null,err:''};
+const api=()=>(S.set.api||API_DEFAULT).replace(/\/+$/,'');
+function withTimeout(p,ms){return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))])}
+async function checkService(){SVC.state='checking';SVC.err='';softRender();
+ try{const r=await withTimeout(fetch(api()+'/health',{cache:'no-store'}),7000);const j=await r.json();
+  SVC.stt=j.stt||null;SVC.note=j.note||null;SVC.state=(j.ok&&j.stt&&j.note)?'live':'demo';if(SVC.state==='demo')SVC.err=T('الخادم شغّال بس مفاتيح الخدمات ما انضافت بعد.','Server is up, but provider keys are not set yet.')}
+ catch(e){SVC.state='demo';SVC.stt=SVC.note=null;SVC.err=T('ما قدرنا نوصل لخادم DentScribe.','Could not reach the DentScribe server.')}
+ softRender()}
+const live=()=>SVC.state==='live';
+const STT={async transcribe(blob){const r=await fetch(api()+'/transcribe',{method:'POST',headers:{'Content-Type':'audio/wav'},body:blob});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('transcribe '+r.status));return j}};
+const NOTE={async generate(transcript){const r=await fetch(api()+'/note',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({transcript})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('note '+r.status));return j.sections||{}}};
+
+async function processCase(id){const c=getCase(id);if(!c)return;
+ if(!live()){toast(T('الوضع التجريبي: خدمة التحويل غير موصولة','Demo mode: transcription service not connected'));return}
+ const blob=await audioGet(id);if(!blob){toast(T('ما في تسجيل محفوظ لهالحالة — سجّل من جديد','No saved recording for this case — record again'));return}
+ c.status='processing';c.err='';save();softRender();
+ try{const tr=await STT.transcribe(blob);c.transcript=tr.text||'';c.lang=tr.language||'';
+  if(!c.transcript.trim())throw new Error(T('ما انسمع كلام واضح في التسجيل.','No clear speech was heard in the recording.'));
+  const sec=await NOTE.generate(c.transcript);const n=emptyNote();SEC.forEach(s=>{n[s[0]]=String(sec[s[0]]||'').trim()});
+  c.note=n;c.status='draft';c.genAt=Date.now();save();
+  if(!S.set.keepAudio){await audioDel(id);c.hasAudio=false;save()}
+  softRender();toast(T(`Case ${c.n} جاهزة للمراجعة`,`Case ${c.n} is ready to review`))}
+ catch(e){c.status='error';c.err=String(e.message||e);save();softRender()}}
+
+/* ---------- recorder (16 kHz mono WAV) ---------- */
+const REC={on:false,t0:0,chunks:[],ctx:null,stream:null,node:null,src:null,lvl:0,timer:null,wake:null,max:600};
+async function recStart(){if(REC.on)return;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast(T('متصفحك ما يدعم التسجيل','Your browser cannot record audio'));return}
+ try{REC.stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
+ catch(e){sheet(`<h3>${T('نحتاج إذن المايكروفون','Microphone permission needed')}</h3><p class="note">${T('اسمح لـ DentScribe يستخدم المايكروفون من إعدادات المتصفح ثم حاول مرة ثانية.','Allow DentScribe to use the microphone in your browser settings, then try again.')}</p><button class="btn" data-act="close">${T('تمام','OK')}</button>`);return}
+ const AC=window.AudioContext||window.webkitAudioContext;REC.ctx=new AC();try{await REC.ctx.resume()}catch(e){}
+ REC.src=REC.ctx.createMediaStreamSource(REC.stream);REC.node=REC.ctx.createScriptProcessor(4096,1,1);REC.chunks=[];REC.rate=REC.ctx.sampleRate;
+ REC.node.onaudioprocess=e=>{if(!REC.on)return;const d=e.inputBuffer.getChannelData(0);REC.chunks.push(new Float32Array(d));let s=0;for(let i=0;i<d.length;i+=16)s+=d[i]*d[i];REC.lvl=Math.min(1,Math.sqrt(s/(d.length/16))*6)};
+ REC.src.connect(REC.node);REC.node.connect(REC.ctx.destination);
+ REC.label=(($('#recLabel')||{}).value||'').trim();REC.on=true;REC.t0=Date.now();try{REC.wake=navigator.wakeLock&&await navigator.wakeLock.request('screen')}catch(e){}
+ render();REC.timer=setInterval(recTick,120)}
+function recTick(){const s=(Date.now()-REC.t0)/1000;const t=$('#timer');if(t)t.textContent=fmtDur(s);
+ const bars=document.querySelectorAll('.lvl i');bars.forEach((b,i)=>{const k=[.55,.8,1,.8,.55][i%5];b.style.height=(8+REC.lvl*36*k*(.75+Math.random()*.5))+'px'});
+ if(s>=REC.max){recStop();toast(T('وصلنا الحد (10 دقايق) — انحفظت الحالة','Reached the 10-minute limit — case saved'))}}
+function wav16(chunks,rate){let n=0;chunks.forEach(c=>n+=c.length);const all=new Float32Array(n);let o=0;chunks.forEach(c=>{all.set(c,o);o+=c.length});
+ const ratio=rate/16000,m=Math.floor(n/ratio),b=new ArrayBuffer(44+m*2),v=new DataView(b);
+ const w=(p,t)=>{for(let i=0;i<t.length;i++)v.setUint8(p+i,t.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+m*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,m*2,true);
+ for(let i=0;i<m;i++){const a=i*ratio,i0=Math.floor(a),f=a-i0,x=all[i0]*(1-f)+(all[Math.min(n-1,i0+1)]||0)*f;v.setInt16(44+i*2,Math.max(-1,Math.min(1,x))*0x7fff,true)}
+ return {blob:new Blob([b],{type:'audio/wav'}),secs:m/16000}}
+async function recStop(cancel){if(!REC.on)return;REC.on=false;clearInterval(REC.timer);
+ try{REC.src.disconnect();REC.node.disconnect()}catch(e){}try{REC.stream.getTracks().forEach(t=>t.stop())}catch(e){}try{await REC.ctx.close()}catch(e){}try{REC.wake&&REC.wake.release()}catch(e){}
+ if(cancel){REC.chunks=[];render();return}
+ const {blob,secs}=wav16(REC.chunks,REC.rate);REC.chunks=[];
+ if(secs<1.5){toast(T('التسجيل قصير جدًا — حاول مرة ثانية','Recording too short — try again'));render();return}
+ let c;const lab=REC.label||'';
+ if(recTarget&&getCase(recTarget)){c=getCase(recTarget);c.note=emptyNote();c.transcript='';c.status='recorded';c.err='';c.edited=false;if(lab)c.label=lab}
+ else{const k=today();const n=dayCases(k).reduce((m,x)=>Math.max(m,x.n),0)+1;
+  c={id:'c'+Date.now().toString(36),day:k,n,label:lab,status:'recorded',created:Date.now(),note:emptyNote(),transcript:'',lang:'',demo:false};S.cases.push(c)}
+ c.dur=secs;c.recAt=Date.now();recTarget=null;
+ try{await audioPut(c.id,blob);c.hasAudio=true}catch(e){c.hasAudio=false}
+ save();curId=c.id;route='case';render();
+ if(live())processCase(c.id)}
+
+/* playback */
+let PB=null;async function playAudio(id){if(PB&&PB.id===id&&!PB.a.paused){PB.a.pause();softRender();return}
+ const b=await audioGet(id);if(!b){toast(T('ما في تسجيل محفوظ','No saved recording'));return}
+ if(PB){PB.a.pause();URL.revokeObjectURL(PB.u)}const u=URL.createObjectURL(b),a=new Audio(u);PB={id,a,u};a.onended=a.onpause=()=>softRender();a.play().catch(()=>{});softRender()}
+const playing=id=>PB&&PB.id===id&&!PB.a.paused;
+
+/* ---------- toast / sheets ---------- */
+let tt;function toast(m){const o=document.querySelector('.toast');o&&o.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.appendChild(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),2800)}
+function sheet(html,mid){closeSheet();const d=document.createElement('div');d.className='dim'+(mid?' mid':'');d.id='dim';d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;d.addEventListener('click',e=>{if(e.target===d)closeSheet()});document.body.appendChild(d);setTimeout(()=>{const f=d.querySelector('input,button');f&&f.focus()},60);return d}
+function closeSheet(){const d=document.getElementById('dim');d&&d.remove()}
+
+/* ---------- splash ---------- */
+function splash(){const d=document.createElement('div');d.className='splash';d.id='splash';
+ d.innerHTML=`<button class="skip" id="skip">${T('تخطي','Skip')}</button>${LOGO({cls:'eq draw'})}<div class="wm"><b>Dent</b><i>Scribe</i></div><div class="tag">${T('سجّل الحالة بصوتك… والتقرير جاهز','Dictate the case… the note is ready')}</div><div class="byf">${FSIG}FIKKHA</div>`;
+ document.body.appendChild(d);
+ const end=()=>{if(!splashOn)return;splashOn=false;d.style.transition='opacity .35s';d.style.opacity='0';setTimeout(()=>d.remove(),360);afterSplash()};
+ d.querySelector('#skip').onclick=end;
+ const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ setTimeout(()=>{d.classList.add('named')},reduce?50:1500);
+ setTimeout(()=>{const l=d.querySelector('.logo');l&&l.classList.remove('eq')},reduce?50:2700);
+ setTimeout(end,reduce?900:3400)}
+function afterSplash(){render();if(!FKG.acct()&&!FKG.isGuest())FKG.show()}
+
+/* ---------- routing ---------- */
+function go(r,id){if(REC.on&&r!=='record'){toast(T('أوقف التسجيل أول','Stop the recording first'));return}if(PB&&r!=='case'){PB.a.pause()}route=r;if(id!==undefined)curId=id;render()}
+function softRender(){if(splashOn||document.getElementById('dim'))return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){if(route==='case'){refreshCaseHead();return}return}render()}
+function render(){applyPrefs();
+ if(!S.seen.notice){app.innerHTML=notice();return}
+ if(!S.seen.about){app.innerHTML=about();return}
+ let h='';const tabs=route!=='case'&&!(route==='record'&&REC.on);
+ if(route==='home')h=home();else if(route==='cases')h=cases();else if(route==='record')h=recorder();else if(route==='case')h=caseView();else if(route==='export')h=exporter();else if(route==='settings')h=settings();
+ app.innerHTML=h+(tabs?tabbar():'');
+ if(route==='case')sizeAreas();
+ if(route==='home'&&!splashOn&&!S.seen.name&&!document.getElementById('dim')&&!document.getElementById('fkg'))setTimeout(nameCard,250)}
+function tabbar(){const b=(r,i,l)=>`<button class="${route===r?'on':''}" data-go="${r}" aria-label="${l}">${ic(i)}<span>${l}</span></button>`;
+ return `<nav class="tabs" aria-label="${T('التنقل','Navigation')}">${b('cases','cases',T('الحالات','Cases'))}${b('record','mic',T('تسجيل','Record'))}<button class="hm" data-go="home" aria-label="${T('الرئيسية','Home')}">${ic('home')}</button>${b('export','pdf',T('التصدير','Export'))}${b('settings','gear',T('الإعدادات','Settings'))}</nav>`}
+
+/* ---------- onboarding ---------- */
+function notice(){return `<section class="scr noTabs"><div class="ntc card">${LOGO()}<h2>${T('تنويه ودي','A friendly note')}</h2>
+ <p>${T('هذه نسخة تجريبية من DentScribe. في الوضع المباشر يرسل التطبيق تسجيل الحالة لخدمة تحويل الصوت والذكاء الاصطناعي عشان يطلع الملاحظة، وأنت تراجعها وتعدلها قبل التصدير. التطبيق غير معتمد بعد لبيانات مرضى حقيقية — لا تذكر اسم المريض في التسجيل.','This is a trial version of DentScribe. In live mode the case recording is sent to a speech and AI service to draft the note, which you review and edit before export. The app is not yet approved for real patient data — do not say the patient’s name while recording.')}</p>
+ <p>${T('فكرة وتطوير: عبدالرحمن الفهد','Idea & development: Abdulrahman Al-Fahad')}</p>
+ <button class="btn" data-act="seenNotice">${T('تمام، خلنا نبدأ','OK, let’s start')}</button></div></section>`}
+function about(){const band=(h,i,t,p)=>`<div class="band" style="--h:${h}"><div class="bh"><span class="bd">${ic(i)}</span><span class="ttl">${t}</span></div><p>${p}</p></div>`;
+ return `<section class="scr noTabs ob"><div class="band top">${LOGO()}<div class="tt">${WM}<small>${T('شنو اهوا DentScribe؟','What is DentScribe?')}</small></div></div>
+ ${band('#0B8F84','mic',T('سجّل','Dictate'),T('احكِ قصة كل مريض بالعربي أو الإنجليزي أو الاثنين — كل مريض حالة مرقّمة.','Tell each patient’s story in Arabic, English or both — each patient is a numbered case.'))}
+ ${band('#2B4BB0','edit',T('راجع','Review'),T('تطلع لك ملاحظة طبية بالإنجليزي مرتبة على أقسام العيادة السبعة، وتعدّلها بيدك.','You get an English clinical note in the clinic’s seven sections, fully editable.'))}
+ ${band('#C98700','pdf',T('صدّر','Export'),T('آخر الدوام: ملف PDF مستقل لكل حالة، وتشاركه من تلفونك.','End of day: one separate PDF per case, shared from your phone.'))}
+ ${band('#01113D','lock',T('خصوصيتك','Privacy'),T('ما نحتاج اسم المريض، والتسجيل ينحذف بعد ما تطلع المسودة إلا إذا اخترت تحتفظ فيه.','No patient names needed; recordings are deleted once the draft is made unless you choose to keep them.'))}
+ <div class="obnav"><button class="btn ghost" data-act="obBack" style="flex:0 0 auto;width:auto">${ic('back')}</button><button class="btn" data-act="seenAbout">${T('التالي','Next')}</button></div></section>`}
+function nameCard(){if(document.getElementById('dim'))return;sheet(`${LOGO()}<h3 style="text-align:center">${T('سجّل اسمك','Your name')}</h3><input class="in" id="nm" maxlength="30" placeholder="${T('اسمك','Your name')}" style="text-align:center"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-act="nameSkip">${T('إلغاء','Cancel')}</button><button class="btn" data-act="nameSave">${T('حفظ','Save')}</button></div>`,true)}
+
+/* ---------- home ---------- */
+function svcPill(){return SVC.state==='live'?`<span class="pill live"><i></i>${T('مباشر','Live')}</span>`:SVC.state==='checking'?`<span class="pill"><i></i>${T('نتحقق…','Checking…')}</span>`:`<span class="pill demo"><i></i>${T('وضع تجريبي','Demo mode')}</span>`}
+function home(){const list=dayCases();const nextN=list.reduce((m,x)=>Math.max(m,x.n),0)+1;const rev=list.filter(c=>c.status==='reviewed').length;
+ const tiles=list.slice(-6).reverse().map(c=>`<button class="tile cs" data-case="${c.id}" style="--h:var(--acc)">${ic('text')}<b dir="ltr">Case ${c.n}</b><small class="st">${T(STAT[c.status][0],STAT[c.status][1])}</small></button>`).join('');
+ return `<section class="scr home">
+ <div class="band top">${LOGO()}<div class="tt">${WM}<small>${S.name?T('هلا د. ','Hi Dr. ')+es(S.name):T('سجّل الحالة بصوتك… والتقرير جاهز','Dictate the case… the note is ready')}</small></div></div>
+ <div class="band" style="--h:#0B8F84"><div class="bh"><span class="bd">${ic('mic')}</span>${T('حالة جديدة','New case')}${svcPill()}</div>
+  <div class="recb"><div class="meta"><b dir="ltr" style="text-align:start">Case ${nextN}</b><small>${T('اضغط وسجّل قصة المريض — عربي أو إنجليزي','Tap and dictate the story — Arabic or English')}</small></div><button class="mic" data-go="record" aria-label="${T('ابدأ التسجيل','Start recording')}">${ic('mic')}</button></div></div>
+ <div class="band" style="--h:#2B4BB0"><div class="bh"><span class="bd">${ic('cases')}</span>${T('حالات اليوم','Today’s cases')}<small>${list.length}</small><button class="all" data-go="cases">${T('الكل ›','All ›')}</button></div>
+  <div class="row"><div class="sc">${tiles||`<div class="empty">${T('ما في حالات اليوم بعد','No cases today yet')}</div>`}</div><button class="tile add" data-go="record" style="--h:var(--acc)" aria-label="${T('حالة جديدة','New case')}">${ic('plus')}${T('حالة','Case')}</button></div></div>
+ <div class="band" style="--h:#C98700"><div class="bh"><span class="bd" style="background:#F3A701;color:#2A1C00">${ic('pdf')}</span>${T('نهاية اليوم','End of day')}</div>
+  <div class="eod"><div class="nums"><div><b>${list.length}</b><small>${T('حالة','cases')}</small></div><div><b>${rev}</b><small>${T('تمت مراجعتها','reviewed')}</small></div></div><button class="btn" data-go="export" ${list.length?'':'disabled'}>${ic('pdf')}${T('صدّر PDF','Export PDFs')}</button></div></div>
+ <div class="band" style="--h:#01113D"><div class="bh"><span class="bd">${ic('server')}</span>${T('الخدمة','Service')}${svcPill()}<button class="all" data-svc="1">${T('تفاصيل ›','Details ›')}</button></div>
+  <div class="svc"><div class="sm">${live()?T(`التحويل الصوتي: ${es(SVC.stt)} · الملاحظة: ${es(SVC.note)}`,`Speech: ${es(SVC.stt)} · Note: ${es(SVC.note)}`):T('ما في خدمة تحويل موصولة — تقدر تسجّل وتكتب الملاحظة بيدك، أو تجرب حالات وهمية.','No transcription service connected — you can record and type notes yourself, or try fictional demo cases.')}</div></div></div>
+ </section>`}
+
+/* ---------- cases (paged, no vertical scroll) ---------- */
+function allDays(){return [...new Set([today(),...S.cases.map(c=>c.day)])].sort()}
+function cases(){const k=viewDay||today();const list=dayCases(k);const per=window.innerWidth>=760?6:6;const items=[...list];if(k===today())items.push({add:1});
+ const pages=Math.max(1,Math.ceil(items.length/per));casePage=Math.min(casePage,pages-1);
+ const days=allDays(),di=days.indexOf(k);
+ const cards=items.slice(casePage*per,casePage*per+per).map(c=>c.add?`<button class="cc add" data-go="record">${ic('plus')}${T('حالة جديدة','New case')}</button>`:
+  `<button class="cc" data-case="${c.id}"><div class="n">Case ${c.n}</div><div class="lb">${c.label?es(c.label):T('بدون معرّف','No label')} · ${fmtTime(c.created)}</div><div class="cp">${es((c.note&&(c.note.s2||c.note.s5))||'')}</div><div class="ft">${pill(c)}</div></button>`).join('');
+ return `<section class="scr"><div class="hdr"><h1>${T('الحالات','Cases')}</h1><button class="iconbtn" data-go="record" aria-label="${T('حالة جديدة','New case')}">${ic('plus')}</button></div>
+ <div class="daynav"><button class="iconbtn" data-day="-1" ${di>0?'':'disabled'} aria-label="${T('اليوم السابق','Previous day')}">${ic(S.set.ui==='en'?'next':'prev')}</button><span>${fmtDay(k)} · ${list.length}</span><button class="iconbtn" data-day="1" ${di<days.length-1?'':'disabled'} aria-label="${T('اليوم التالي','Next day')}">${ic(S.set.ui==='en'?'prev':'next')}</button></div>
+ <div class="cgrid">${cards}</div>
+ ${pages>1?`<div class="pager"><button class="iconbtn" data-cp="-1" ${casePage?'':'disabled'}>${ic(S.set.ui==='en'?'next':'prev')}</button><span>${casePage+1} / ${pages}</span><button class="iconbtn" data-cp="1" ${casePage<pages-1?'':'disabled'}>${ic(S.set.ui==='en'?'prev':'next')}</button></div>`:''}</section>`}
+
+/* ---------- record ---------- */
+function recorder(){const tgt=recTarget&&getCase(recTarget);const n=tgt?tgt.n:dayCases().reduce((m,x)=>Math.max(m,x.n),0)+1;
+ return `<section class="scr${REC.on?' noTabs':''}"><div class="hdr">${REC.on?'':`<button class="iconbtn" data-act="recBack" aria-label="${T('رجوع','Back')}">${ic('back')}</button>`}<h1 dir="ltr" style="text-align:start">Case ${n}${tgt?' · '+T('إعادة تسجيل','Re-record'):''}</h1>${svcPill()}</div>
+ <div class="recs card">
+  ${REC.on?`<div class="timer" id="timer">0:00</div><div class="lvl" aria-hidden="true">${'<i></i>'.repeat(9)}</div>`:`<input class="in" id="recLabel" maxlength="40" placeholder="${T('معرّف اختياري (رقم ملف مثلًا) — بدون اسم المريض','Optional label (e.g. file no.) — no patient name')}" value="${tgt?es(tgt.label||''):''}" dir="auto">`}
+  <button class="bigrec${REC.on?' on':''}" data-act="${REC.on?'recStop':'recStart'}">${ic(REC.on?'stop':'mic')}<span>${REC.on?T('إيقاف التسجيل','Stop recording'):T('ابدأ التسجيل','Start recording')}</span></button>
+  ${REC.on?`<button class="btn ghost" data-act="recCancel" style="max-width:260px">${ic('x')}${T('إلغاء بدون حفظ','Cancel, don’t save')}</button>`:`<p class="note">${T('احكِ القصة كاملة: التاريخ الطبي، الشكوى، الفحص، الأشعة، التشخيص، العلاج والموعد الجاي. عربي، إنجليزي أو خليط. لا تذكر اسم المريض.','Tell the full story: history, complaint, exam, X-rays, diagnosis, treatment and next visit. Arabic, English or mixed. Don’t say the patient’s name.')}</p>`}
+  ${!REC.on&&!live()?`<div class="banner demo">${ic('alert')}<span>${T('وضع تجريبي: التسجيل ينحفظ، بس ما في خدمة تحوّله لملاحظة — بتكتبها بيدك أو تولدها لما تنوصل الخدمة.','Demo mode: the recording is saved, but no service will turn it into a note — type it yourself or generate it once the service is connected.')}</span></div>`:''}
+ </div></section>`}
+
+/* ---------- case review ---------- */
+function caseHead(c){return `<div class="hdr"><button class="iconbtn" data-act="caseBack" aria-label="${T('رجوع','Back')}">${ic('back')}</button><h1 dir="ltr" style="text-align:start">Case ${c.n}</h1><span id="chp" style="display:flex;gap:4px">${pill(c)}</span></div>`}
+function refreshCaseHead(){const c=getCase(curId);const h=$('#chp');if(c&&h)h.innerHTML=pill(c)}
+function caseBanner(c){
+ if(c.status==='processing')return `<div class="banner busy"><span class="spin"></span><span>${T('نحوّل التسجيل لملاحظة… تقدر تسجّل الحالة الجاية بالحين.','Turning the recording into a note… you can record the next case meanwhile.')}</span></div>`;
+ if(c.status==='error')return `<div class="banner err">${ic('alert')}<span>${T('صار خطأ: ','Something went wrong: ')}${es(c.err)}${c.hasAudio?T(' — التسجيل محفوظ، اضغط «ولّد الملاحظة».',' — the recording is kept; tap “Generate note”.'):''}</span></div>`;
+ if(c.demo)return `<div class="banner demo">${ic('info')}<span>${T('حالة وهمية للتجربة — مو مريض حقيقي.','Fictional demo case — not a real patient.')}</span></div>`;
+ if(c.status==='recorded'&&!live())return `<div class="banner demo">${ic('alert')}<span>${T('وضع تجريبي: ما في خدمة تحويل موصولة، فالملاحظة ما انولدت. اكتبها بيدك، أو اضغط «ولّد الملاحظة» بعد ما تنوصل الخدمة.','Demo mode: no transcription service is connected, so no note was generated. Type it yourself, or tap “Generate note” once the service is connected.')}</span></div>`;
+ return ''}
+function caseView(){const c=getCase(curId);if(!c){route='cases';return cases()}
+ const busy=c.status==='processing';
+ const secs=SEC.map((s,i)=>{const v=(c.note&&c.note[s[0]])||'';return `<div class="sec"><h4><span>${i+1}</span>${s[1]}</h4><textarea data-sec="${s[0]}" rows="1" placeholder="—" ${busy?'disabled':''} spellcheck="true" lang="en">${es(v)}</textarea>${/[؀-ۿ]/.test(v)?`<div class="ar">${T('الملاحظة لازم تكون بالإنجليزي — الـ PDF ما يطبع الحروف العربية.','Notes must be in English — the PDF can’t print Arabic letters.')}</div>`:''}</div>`}).join('');
+ return `<section class="scr noTabs casev">${caseHead(c)}
+ <div class="lab"><input class="in" id="caseLabel" maxlength="40" value="${es(c.label||'')}" placeholder="${T('معرّف اختياري — بدون اسم المريض','Optional label — no patient name')}" dir="auto"><span class="pill">${ic('cal').replace('class="ic"','class="ic" style="width:14px;height:14px"')}${fmtTime(c.created)}${c.dur?' · '+fmtDur(c.dur):''}</span></div>
+ <div class="cbar">
+  ${c.hasAudio?`<button data-act="play">${ic(playing(c.id)?'pause':'play')}${T('اسمع التسجيل','Play recording')}</button>`:''}
+  ${c.hasAudio&&!busy?`<button data-act="gen">${ic('spark')}${noteFilled(c.note)?T('أعد التوليد','Regenerate'):T('ولّد الملاحظة','Generate note')}</button>`:''}
+  ${c.demo?'':`<button data-act="rerec" ${busy?'disabled':''}>${ic('redo')}${T('أعد التسجيل','Re-record')}</button>`}
+  ${c.transcript?`<button data-act="transcript">${ic('text')}${T('النص المسموع','Transcript')}</button>`:''}
+  ${c.hasAudio&&!c.demo?`<button data-act="dropAudio">${ic('x')}${T('احذف التسجيل','Delete audio')}</button>`:''}
+  <button class="danger" data-act="delCase">${ic('trash')}${T('احذف الحالة','Delete case')}</button></div>
+ ${caseBanner(c)}
+ <div class="notebox card">${secs}</div>
+ <div class="cfoot"><button class="btn ${c.status==='reviewed'?'ghost':''}" data-act="review" ${busy?'disabled':''}>${ic('check')}${c.status==='reviewed'?T('تمت المراجعة ✓','Reviewed ✓'):T('تمت المراجعة','Mark reviewed')}</button><button class="btn yel" data-act="onePdf" ${busy?'disabled':''}>${ic('share')}PDF</button></div>
+ </section>`}
+function sizeAreas(){document.querySelectorAll('.sec textarea').forEach(a=>{a.style.height='auto';a.style.height=Math.max(24,a.scrollHeight)+'px'})}
+
+/* ---------- export ---------- */
+let SEL=new Set(),SELDAY=null;const PDFS=new Map();
+function exporter(){const k=viewDay||today();const list=dayCases(k);if(SELDAY!==k){SEL=new Set(list.map(c=>c.id));SELDAY=k}
+ const days=allDays(),di=days.indexOf(k);
+ const rows=list.map(c=>`<div class="xr"><button class="ck${SEL.has(c.id)?' on':''}" data-sel="${c.id}" aria-label="${T('تحديد','Select')} Case ${c.n}"><span>${ic('check')}</span></button>
+  <button class="mt" data-case="${c.id}" style="text-align:start"><b>Case ${c.n}</b><small>${c.label?es(c.label)+' · ':''}${T(STAT[c.status][0],STAT[c.status][1])}${c.demo?' · '+T('تجريبي','Demo'):''}${c.status!=='reviewed'?' · '+T('لم تُراجع','not reviewed'):''}</small></button>
+  <button class="ib" data-pshare="${c.id}" aria-label="${T('مشاركة','Share')}">${ic('share')}</button><button class="ib" data-pdown="${c.id}" aria-label="${T('تنزيل','Download')}">${ic('down')}</button></div>`).join('');
+ return `<section class="scr"><div class="hdr"><h1>${T('التصدير','Export')}</h1></div>
+ <div class="daynav"><button class="iconbtn" data-xday="-1" ${di>0?'':'disabled'}>${ic(S.set.ui==='en'?'next':'prev')}</button><span>${fmtDay(k)} · ${list.length}</span><button class="iconbtn" data-xday="1" ${di<days.length-1?'':'disabled'}>${ic(S.set.ui==='en'?'prev':'next')}</button></div>
+ <div class="panel card xpv">${list.length?`<p class="note">${T('ملف PDF مستقل لكل حالة، بالإنجليزي. المشاركة تفتح قائمة المشاركة في تلفونك — ما نرسل إيميل بروحنا أبد.','One separate English PDF per case. Sharing opens your phone’s share sheet — we never send email by ourselves.')}</p>
+  <div class="xl">${rows}</div>
+  <div class="xbtns"><button class="btn ghost" data-act="selAll">${SEL.size===list.length?T('إلغاء التحديد','Clear selection'):T('حدد الكل','Select all')}</button><button class="btn yel" data-act="shareSel" ${SEL.size?'':'disabled'}>${ic('share')}${T(`شارك (${SEL.size})`,`Share (${SEL.size})`)}</button></div>`
+ :`<div class="drop" style="background:var(--soft-g);border-color:color-mix(in srgb,var(--acc) 45%,transparent)">${ic('pdf')}<b>${T('ما في حالات بهاليوم','No cases on this day')}</b><button class="btn" data-go="record" style="max-width:260px">${ic('mic')}${T('سجّل حالة','Record a case')}</button></div>`}</div></section>`}
+
+/* ---------- PDF (built here, English only, Helvetica) ---------- */
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const HB=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+const WIN={'–':150,'—':151,'‘':145,'’':146,'“':147,'”':148,'•':149,'…':133,'€':128};
+function winStr(s){let o='';for(const ch of String(s)){const c=ch.codePointAt(0);if(ch==='\t'){o+=' ';continue}if(c>=32&&c<127)o+=ch;else if(WIN[ch])o+=String.fromCharCode(WIN[ch]);else if(c>=160&&c<=255)o+=ch;else if(c===10)o+='\n';else o+='?'}return o}
+function tw(s,b,sz){const W=b?HB:HW;let w=0;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);w+=c>=32&&c<127?W[c-32]:(c===150?556:c===151?1000:c>=145&&c<=148?333:c===149?350:c===133?1000:556)}return w*sz/1000}
+function wrap(s,b,sz,max){const out=[];String(s).split('\n').forEach(par=>{const words=par.split(/ +/);let line='';words.forEach(w=>{const t=line?line+' '+w:w;if(tw(t,b,sz)<=max){line=t;return}if(line)out.push(line);
+  while(tw(w,b,sz)>max){let k=w.length;while(k>1&&tw(w.slice(0,k),b,sz)>max)k--;out.push(w.slice(0,k));w=w.slice(k)}line=w});out.push(line)});return out}
+const pesc=s=>s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+const rgb=h=>{const n=parseInt(h.slice(1),16);return [(n>>16&255)/255,(n>>8&255)/255,(n&255)/255].map(x=>x.toFixed(3)).join(' ')};
+function pdfIcon(x,y,s){/* DentScribe icon at (x,y) bottom-left, size s; drawn in 480-unit space, y flipped */
+ const k=s/480;let o=`q ${k.toFixed(4)} 0 0 ${(-k).toFixed(4)} ${x} ${y+s} cm\n`;
+ o+=`${rgb('#01113D')} rg 88 0 m 392 0 l 441 0 480 39 480 88 c 480 392 l 480 441 441 480 392 480 c 88 480 l 39 480 0 441 0 392 c 0 88 l 0 39 39 0 88 0 c f\n`;
+ o+=`1 1 1 RG 15 w 1 J 1 j 346 136 m 332 98 298 78 262 82 c 246 84 236 91 228 101 c 210 84 172 74 130 84 c 72 98 44 148 54 206 c 64 264 92 306 110 352 c 120 380 142 380 152 354 c 180 302 l 188 288 204 288 212 302 c 240 374 l 250 398 274 396 282 372 c 300 322 l S\n`;
+ o+=`${rgb('#F3A701')} rg 103 214 13 36 re 128 194 13 76 re 153 166 13 132 re 178 194 13 76 re 203 214 13 36 re f\n`;
+ o+=`9 w 226 232 m 264 232 l 250 218 m 264 232 l 250 246 l S\n`;
+ o+=`${rgb('#01113D')} rg 13 w 292 148 m 384 148 l 420 184 l 420 306 l 420 317 415 322 404 322 c 292 322 l 281 322 276 317 276 306 c 276 164 l 276 153 281 148 292 148 c B\n`;
+ o+=`10 w 382 150 m 382 174 l 382 182 386 186 394 186 c 418 186 l S\n`;
+ o+=`${rgb('#14D8C4')} RG 16 w 302 214 m 394 214 l 302 244 m 394 244 l 302 274 m 376 274 l S\nQ\n`;return o}
+function buildPdf(c){
+ const W=595.28,H=841.89,M=48,CW=W-2*M;const pages=[];let ops='',y=0;
+ const txt=(x,yy,s,b,sz,col)=>{ops+=`BT ${rgb(col||'#0B1638')} rg /${b?'F2':'F1'} ${sz} Tf ${x.toFixed(2)} ${yy.toFixed(2)} Td (${pesc(s)}) Tj ET\n`};
+ const date=(()=>{const [yy,mm,dd]=c.day.split('-').map(Number);return new Date(yy,mm-1,dd).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})})();
+ const header=first=>{ops='';
+  if(first){ops+=`${rgb('#01113D')} rg 0 ${H-92} ${W} 92 re f\n`;ops+=pdfIcon(M,H-78,64);
+   txt(M+78,H-58,'Dent',true,26,'#FFFFFF');txt(M+78+tw('Dent',true,26),H-58,'Scribe',true,26,'#F3A701');
+   txt(M+78,H-76,'Clinical Note',false,10.5,'#BFD0EE');
+   const r1=winStr('Case '+c.n),r2=winStr(date);txt(W-M-tw(r1,true,18),H-52,r1,true,18,'#FFFFFF');txt(W-M-tw(r2,false,10.5),H-70,r2,false,10.5,'#BFD0EE');
+   ops+=`${rgb('#14D8C4')} rg 0 ${H-96} ${W} 4 re f\n`;y=H-124;
+   const meta=[];if(c.label)meta.push(['Label / ID',c.label]);meta.push(['Date',date]);meta.push(['Case',String(c.n)]);if(S.set.dentist)meta.push(['Dentist',S.set.dentist]);if(S.set.clinic)meta.push(['Clinic',S.set.clinic]);
+   let x=M;meta.forEach(([a,b])=>{const v=winStr(b);const w=Math.max(tw(a,true,8.5),tw(v,false,10.5))+22;if(x+w>W-M){x=M;y-=30}txt(x,y,a.toUpperCase(),true,8,'#57627C');txt(x,y-13,v,false,10.5);x+=w});y-=34;
+   if(c.demo){ops+=`${rgb('#FFF3DA')} rg ${M} ${y-6} ${CW} 22 re f\n`;txt(M+8,y+1,'DEMO - fictional case, not a real patient.',true,10,'#6E4A00');y-=30}}
+  else{ops+=`${rgb('#01113D')} rg 0 ${H-40} ${W} 40 re f\n`;ops+=pdfIcon(M,H-33,26);txt(M+34,H-25,'Dent',true,13,'#FFFFFF');txt(M+34+tw('Dent',true,13),H-25,'Scribe',true,13,'#F3A701');
+   const r=winStr(`Case ${c.n}  |  ${date}`);txt(W-M-tw(r,false,10),H-25,r,false,10,'#BFD0EE');y=H-68}};
+ const newPage=()=>{pages.push(ops);header(false)};
+ header(true);
+ SEC.forEach((s,i)=>{const head=`${i+1}. ${s[1]}`;const body=winStr(((c.note&&c.note[s[0]])||'').trim());const lines=body?wrap(body,false,10.5,CW-12):['-'];
+  if(y-34<60)newPage();
+  ops+=`${rgb('#EEF2F8')} rg ${M} ${y-7} ${CW} 21 re f\n${rgb('#0B8F84')} rg ${M} ${y-7} 3 21 re f\n`;txt(M+10,y,winStr(head),true,11,"#01113D");y-=24;
+  lines.forEach(l=>{if(y<60){newPage()}txt(M+8,y,l,false,10.5,body?'#0B1638':'#9AA4B8');y-=15});y-=10});
+ pages.push(ops);
+ const n=pages.length;const footer=(i)=>{let f='';const t1=winStr('Draft generated with DentScribe. To be reviewed by the treating dentist before use.');const t2=`Page ${i+1} of ${n}`;
+  f+=`${rgb('#DAE1EC')} RG 0.6 w ${M} 46 m ${W-M} 46 l S\n`;f+=`BT ${rgb('#57627C')} rg /F1 8 Tf ${M} 32 Td (${pesc(t1)}) Tj ET\n`;f+=`BT ${rgb('#57627C')} rg /F1 8 Tf ${(W-M-tw(t2,false,8)).toFixed(2)} 32 Td (${pesc(t2)}) Tj ET\n`;return f};
+ /* assemble */
+ const objs=[];const add=s=>{objs.push(s);return objs.length};
+ const cat=add(''),pgs=add(''),f1=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'),f2=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+ const kids=[];pages.forEach((p,i)=>{const st=p+footer(i);const cs=add(`<< /Length ${st.length} >>\nstream\n${st}endstream`);kids.push(add(`<< /Type /Page /Parent ${pgs} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> >> /Contents ${cs} 0 R >>`))});
+ objs[cat-1]=`<< /Type /Catalog /Pages ${pgs} 0 R >>`;objs[pgs-1]=`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`;
+ const info=add(`<< /Title (${pesc(winStr('DentScribe Case '+c.n+' '+c.day))}) /Producer (DentScribe - FIKKHA) >>`);
+ let out='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const offs=[];objs.forEach((o,i)=>{offs.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
+ const xr=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+offs.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('');
+ out+=`trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R /Info ${info} 0 R >>\nstartxref\n${xr}\n%%EOF`;
+ const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return new Blob([u],{type:'application/pdf'})}
+const pdfName=c=>`DentScribe_${c.day}_Case-${c.n}.pdf`;
+function pdfFile(c){const b=buildPdf(c);return new File([b],pdfName(c),{type:'application/pdf'})}
+function download(f){const u=URL.createObjectURL(f);const a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+async function shareFiles(files){
+ if(navigator.canShare&&navigator.share){try{if(navigator.canShare({files})){await navigator.share({files,title:'DentScribe'});return}}catch(e){if(e&&e.name==='AbortError')return}}
+ files.forEach((f,i)=>setTimeout(()=>download(f),i*400));toast(T('المشاركة مو مدعومة هني — نزّلنا الملفات بدالها','Sharing isn’t supported here — files downloaded instead'))}
+function exportCases(ids,mode){const fs=ids.map(getCase).filter(Boolean).map(c=>{const f=pdfFile(c);c.pdfAt=Date.now();return f});save();if(!fs.length)return;
+ if(mode==='down'){fs.forEach((f,i)=>setTimeout(()=>download(f),i*400));return}shareFiles(fs)}
+
+/* ---------- settings ---------- */
+function settings(){const tab=(k,l)=>`<button class="${setTab===k?'on':''}" data-tab="${k}">${l}</button>`;let body='';
+ if(setTab==='general'){const th=(k,i,l)=>`<button class="${S.set.theme===k?'on':''}" data-theme="${k}">${ic(i)}${l}</button>`;
+  body=`<label class="f">${T('لغة التطبيق','App language')}<div class="opt3" style="grid-template-columns:1fr 1fr"><button class="${S.set.ui==='ar'?'on':''}" data-ui="ar">العربية</button><button class="${S.set.ui==='en'?'on':''}" data-ui="en">English</button></div></label>
+  <label class="f">${T('المظهر','Appearance')}<div class="opt3">${th('auto','auto',T('تلقائي','System'))}${th('light','sun',T('صباحي','Light'))}${th('dark','moon',T('مسائي','Dark'))}</div></label>
+  <label class="f">${T('الاسم','Name')}<input class="in" id="nmEdit" value="${es(S.name)}" maxlength="30" placeholder="${T('اسمك','Your name')}"></label>
+  <div class="rowf"><label class="f">${T('اسم الطبيب في الـ PDF (إنجليزي)','Dentist on PDF')}<input class="in" id="dentist" dir="ltr" value="${es(S.set.dentist)}" maxlength="40" placeholder="Dr. ..."></label><label class="f">${T('العيادة في الـ PDF (إنجليزي)','Clinic on PDF')}<input class="in" id="clinic" dir="ltr" value="${es(S.set.clinic)}" maxlength="50" placeholder="Clinic"></label></div>
+  <p class="note">${T('الملاحظات والـ PDF دايمًا بالإنجليزي، حتى لو الواجهة عربي.','Notes and PDFs are always in English, whatever the app language.')}</p>`}
+ else if(setTab==='service'){
+  body=`<div class="banner ${live()?'busy':'demo'}">${ic(live()?'check':'alert')}<span>${live()?T(`مباشر — التحويل الصوتي: ${es(SVC.stt)} · الملاحظة: ${es(SVC.note)}`,`Live — speech: ${es(SVC.stt)} · note: ${es(SVC.note)}`):SVC.state==='checking'?T('نتحقق من الخدمة…','Checking the service…'):T('وضع تجريبي — ','Demo mode — ')+es(SVC.err)}</span></div>
+  <label class="f">${T('عنوان خادم DentScribe','DentScribe server address')}<input class="in" id="apiUrl" dir="ltr" value="${es(S.set.api)}" inputmode="url"></label>
+  <button class="btn ghost" data-act="check">${ic('server')}${T('افحص الاتصال','Check connection')}</button>
+  <button class="tog${S.set.keepAudio?' on':''}" data-act="keepAudio"><span>${T('احتفظ بالتسجيل بعد ما تطلع المسودة','Keep recordings after the draft is made')}</span><span class="sw"></span></button>
+  <p class="note">${T('مفاتيح الخدمات (تحويل الصوت والذكاء الاصطناعي) محفوظة في الخادم فقط، مو في التطبيق. قبل استخدامه مع مرضى حقيقيين لازم: اتفاقيات حماية بيانات مع مزوّدي الخدمة، موافقة جهة العمل، وحساب دخول خاص لكل طبيب.','Provider keys (speech and AI) live only on the server, never in the app. Before real patient use you need: data-processing agreements with the providers, your employer’s approval, and a private sign-in per dentist.')}</p>`}
+ else{body=`${FKG.card()}<div class="lst">
+  <button data-act="demo">${ic('data')}${T('أضف حالات وهمية للتجربة','Add fictional demo cases')}</button>
+  <button data-act="replayIntro">${ic('film')}${T('شوف المقدمة مرة ثانية','Replay intro')}</button>
+  <button data-act="aboutApp">${ic('info')}${T('عن DentScribe','About DentScribe')}</button>
+  <button class="danger" data-act="wipe">${ic('trash')}${T('حذف كل البيانات','Delete all data')}</button></div>`}
+ return `<section class="scr"><div class="hdr"><h1>${T('الإعدادات','Settings')}</h1></div><div class="set card"><div class="seg">${tab('general',T('عام','General'))}${tab('service',T('الخدمة','Service'))}${tab('account',T('الحساب','Account'))}</div>${body}</div></section>`}
+
+/* ---------- demo (fictional) ---------- */
+const DEMO=[
+ {label:'DEMO-A',dur:94,note:{s1:'Medically fit. No known drug allergies. No current medications. Alert: none. MH updated today.',s2:'C/C: pain in the lower left back tooth for 3 days, worse with cold and at night. H/C: intermittent pain started 1 week ago. Dental history: last check-up 1 year ago.',s3:'EOE: no swelling, no lymphadenopathy, TMJ normal. IOE: deep distal caries on 36, TTP positive*, gingiva normal, fair oral hygiene.',s4:'PA X-ray of 36: deep caries approaching the pulp, no periapical radiolucency.',s5:'C/C: symptomatic irreversible pulpitis on 36. Other findings: early occlusal caries on 37.',s6:'Pulpotomy done on 36 under LA (2% lidocaine 1:100,000, 1 carpule), temporary restoration placed. No referral.',s7:'N/V: 1 week for RCT on 36. Recommendations: soft diet, analgesics as needed, fluoride toothpaste.'}},
+ {label:'DEMO-B',dur:61,note:{s1:'Asthma, uses salbutamol inhaler as needed. Alert: bring inhaler to every visit. No allergies.',s2:'C/C: routine check-up and cleaning. No pain. Dental history: regular attender.',s3:'EOE: NAD. IOE: generalized plaque and calculus on lower anteriors, BOP in lower anterior region, no caries detected.',s4:'Bitewings taken: no interproximal caries.',s5:'Plaque-induced gingivitis.',s6:'Full-mouth scaling and polishing. OHI given.',s7:'N/V: 6 months recall. Recommendations: interdental cleaning daily.'}},
+ {label:'',dur:48,note:{s1:'Medically fit.',s2:'C/C: broken upper front tooth after a fall yesterday.',s3:'IOE: 11 enamel-dentine fracture, no pulp exposure, mobility within normal limits.',s4:'PA X-ray of 11: no root fracture.',s5:'Uncomplicated crown fracture of 11.',s6:'Composite build-up of 11.',s7:'N/V: 2 weeks for vitality test of 11.'}}];
+function addDemo(){const k=today();let n=dayCases(k).reduce((m,x)=>Math.max(m,x.n),0);
+ DEMO.forEach((d,i)=>{n++;S.cases.push({id:'c'+Date.now().toString(36)+i,day:k,n,label:d.label,status:i===1?'reviewed':'draft',created:Date.now()-(3-i)*3600e3,dur:d.dur,note:Object.assign(emptyNote(),d.note),transcript:'',lang:'',demo:true,hasAudio:false})});save()}
+
+/* ---------- events ---------- */
+function delCaseSheet(c){sheet(`<h3>${T('حذف الحالة؟','Delete case?')}</h3><p class="note" dir="ltr" style="text-align:start">Case ${c.n}${c.label?' · '+es(c.label):''}</p><p class="note">${T('بتنحذف الملاحظة والتسجيل نهائيًا من هذا الجهاز.','The note and recording will be permanently deleted from this device.')}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-act="close">${T('إلغاء','Cancel')}</button><button class="btn" style="background:var(--red);color:#fff" data-act="delDo" data-id="${c.id}">${T('احذف','Delete')}</button></div>`,true)}
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-go],[data-case]');if(!t||t.closest('#fkg'))return;
+ const ds=t.dataset;
+ if(ds.go){closeSheet();if(ds.go==='record'&&route!=='record')recTarget=null;if(ds.go==='cases'||ds.go==='export')viewDay=null;go(ds.go);return}
+ if(ds.case){closeSheet();go('case',ds.case);return}
+ if(ds.day){const d=allDays(),i=d.indexOf(viewDay||today());viewDay=d[Math.max(0,Math.min(d.length-1,i+ +ds.day))];casePage=0;render();return}
+ if(ds.xday){const d=allDays(),i=d.indexOf(viewDay||today());viewDay=d[Math.max(0,Math.min(d.length-1,i+ +ds.xday))];render();return}
+ if(ds.cp){casePage+=+ds.cp;render();return}
+ if(ds.sel){SEL.has(ds.sel)?SEL.delete(ds.sel):SEL.add(ds.sel);render();return}
+ if(ds.pshare){exportCases([ds.pshare],'share');return}
+ if(ds.pdown){exportCases([ds.pdown],'down');return}
+ if(ds.svc){setTab='service';go('settings');return}
+ if(ds.tab){setTab=ds.tab;render();return}
+ if(ds.theme){S.set.theme=ds.theme;save();render();return}
+ if(ds.ui){S.set.ui=ds.ui;save();render();return}
+ const a=ds.act;if(!a)return;const c=getCase(curId);
+ if(a==='close'){closeSheet();return}
+ if(a==='seenNotice'){S.seen.notice=true;save();render();return}
+ if(a==='seenAbout'){S.seen.about=true;save();render();return}
+ if(a==='obBack'){S.seen.notice=false;save();render();return}
+ if(a==='nameSave'){const v=($('#nm').value||'').trim();if(!v){$('#nm').focus();return}S.name=v;S.seen.name=true;save();closeSheet();render();toast(T('هلا د. ','Hi Dr. ')+v);return}
+ if(a==='nameSkip'){S.seen.name=true;save();closeSheet();return}
+ if(a==='recStart'){recStart();return}
+ if(a==='recStop'){recStop();return}
+ if(a==='recCancel'){recStop(true);return}
+ if(a==='recBack'){const r=recTarget;recTarget=null;r&&getCase(r)?go('case',r):go('home');return}
+ if(a==='caseBack'){go('cases');return}
+ if(a==='play'&&c){playAudio(c.id);return}
+ if(a==='gen'&&c){if(noteFilled(c.note)&&c.edited){sheet(`<h3>${T('نعيد توليد الملاحظة؟','Regenerate the note?')}</h3><p class="note">${T('تعديلاتك على هالحالة بتنمسح وتنكتب ملاحظة جديدة من التسجيل.','Your edits to this case will be replaced by a new note from the recording.')}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-act="close">${T('إلغاء','Cancel')}</button><button class="btn" data-act="genDo">${T('أعد التوليد','Regenerate')}</button></div>`,true);return}processCase(c.id);return}
+ if(a==='genDo'&&c){closeSheet();c.edited=false;processCase(c.id);return}
+ if(a==='rerec'&&c){sheet(`<h3>${T('تعيد تسجيل الحالة؟','Re-record this case?')}</h3><p class="note">${T('التسجيل الجديد بيحل محل القديم، والملاحظة بتنكتب من جديد.','The new recording replaces the old one and the note will be rewritten.')}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-act="close">${T('إلغاء','Cancel')}</button><button class="btn" data-act="rerecDo">${T('سجّل من جديد','Record again')}</button></div>`,true);return}
+ if(a==='rerecDo'&&c){closeSheet();recTarget=c.id;if(PB)PB.a.pause();route='record';render();return}
+ if(a==='transcript'&&c){sheet(`<h3>${T('النص المسموع','Transcript')}</h3><div class="note" dir="auto" style="max-height:50vh;overflow:auto;white-space:pre-wrap;color:var(--ink)">${es(c.transcript)}</div><button class="btn ghost" data-act="close">${T('إغلاق','Close')}</button>`);return}
+ if(a==='dropAudio'&&c){audioDel(c.id).then(()=>{c.hasAudio=false;save();render();toast(T('انحذف التسجيل','Recording deleted'))});return}
+ if(a==='delCase'&&c){delCaseSheet(c);return}
+ if(a==='delDo'){const id=ds.id;audioDel(id);S.cases=S.cases.filter(x=>x.id!==id);save();closeSheet();route='cases';render();toast(T('انحذفت الحالة','Case deleted'));return}
+ if(a==='review'&&c){c.status=c.status==='reviewed'?'draft':'reviewed';save();render();return}
+ if(a==='onePdf'&&c){exportCases([c.id],'share');return}
+ if(a==='selAll'){const l=dayCases(viewDay||today());SEL=SEL.size===l.length?new Set():new Set(l.map(x=>x.id));render();return}
+ if(a==='shareSel'){exportCases([...SEL],'share');return}
+ if(a==='check'){checkService();return}
+ if(a==='keepAudio'){S.set.keepAudio=!S.set.keepAudio;save();render();return}
+ if(a==='demo'){addDemo();toast(T('انضافت 3 حالات وهمية','3 fictional cases added'));go('cases');return}
+ if(a==='replayIntro'){splashOn=true;splash();return}
+ if(a==='aboutApp'){sheet(`${LOGO()}<h3 style="text-align:center">${WM.replace('<b>','<b style="color:var(--ink)">')}</h3><p class="note" style="text-align:center">${T('تسجّل قصة كل مريض بصوتك، وتطلع لك ملاحظة طبية بالإنجليزي على أقسام العيادة، وآخر اليوم PDF مستقل لكل حالة. نسخة تجريبية غير معتمدة لبيانات المرضى.','Dictate each patient’s story, get an English clinical note in the clinic sections, and one PDF per case at the end of the day. Trial version, not approved for patient data.')}</p><p class="note" style="text-align:center">${T('فكرة وتطوير: عبدالرحمن الفهد','Idea & development: Abdulrahman Al-Fahad')} · FIKKHA</p><button class="btn ghost" data-act="close">${T('إغلاق','Close')}</button>`,true);return}
+ if(a==='wipe'){sheet(`<h3>${T('حذف كل البيانات؟','Delete all data?')}</h3><p class="note">${T('بتنحذف كل الحالات والتسجيلات والإعدادات من هذا الجهاز.','All cases, recordings and settings on this device will be deleted.')}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-act="close">${T('إلغاء','Cancel')}</button><button class="btn" style="background:var(--red);color:#fff" data-act="wipeDo">${T('احذف الكل','Delete all')}</button></div>`,true);return}
+ if(a==='wipeDo'){S.cases.forEach(x=>audioDel(x.id));const ui=S.set.ui;S=JSON.parse(JSON.stringify(DEF));S.set.ui=ui;S.seen.notice=true;S.seen.about=true;save();closeSheet();route='home';render();return}
+});
+document.addEventListener('input',e=>{const t=e.target;const c=getCase(curId);
+ if(t.dataset.sec&&c){c.note=c.note||emptyNote();c.note[t.dataset.sec]=t.value;c.edited=true;if(c.status==='recorded'||c.status==='error')c.status='draft';save();t.style.height='auto';t.style.height=Math.max(24,t.scrollHeight)+'px';refreshCaseHead();
+  const box=t.parentElement;const has=/[؀-ۿ]/.test(t.value);let w=box.querySelector('.ar');if(has&&!w){w=document.createElement('div');w.className='ar';w.textContent=T('الملاحظة لازم تكون بالإنجليزي — الـ PDF ما يطبع الحروف العربية.','Notes must be in English — the PDF can’t print Arabic letters.');box.appendChild(w)}else if(!has&&w)w.remove()}
+ if(t.id==='caseLabel'&&c){c.label=t.value.trim();save()}
+ if(t.id==='nmEdit'){S.name=t.value.trim();save()}
+ if(t.id==='dentist'){S.set.dentist=t.value.trim();save()}
+ if(t.id==='clinic'){S.set.clinic=t.value.trim();save()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='apiUrl'){S.set.api=t.value.trim()||API_DEFAULT;save();checkService()}});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement||!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){if(route!=='case')return}},0));
+window.addEventListener('resize',()=>{if(route==='case')sizeAreas()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+window.addEventListener('beforeunload',e=>{if(REC.on){e.preventDefault();e.returnValue=''}});
+/* processing cases interrupted by a refresh go back to "recorded" so they can be generated again */
+S.cases.forEach(c=>{if(c.status==='processing')c.status=c.hasAudio?'recorded':'error'});save();
+
+/* ---------- FIKKHA sign-in gate ---------- */
+const FKC={app:'dentscribe',bg:'',tile:'transparent',lang:()=>S.set.ui,setLang:v=>{S.set.ui=v;save();applyPrefs();render()},toast:m=>toast(m),done:()=>render(),icon:()=>LOGO()};
+/* ===== FIKKHA: صفحة الدخول (نفس أسلوب PALCHETTO) — حساب واحد لكل تطبيقات FIKKHA ===== */
+const FKG=(()=>{const FBK='AIzaSyD483W5dceCTHwALO5wkLlWe_lEDcZjH-M',AK='fk_account_'+FKC.app,GK='fkg_guest_'+FKC.app;
+let st={step:'choose',email:'',err:'',busy:false,open:false},rem=true;
+const ar=()=>FKC.lang()!=='en',GT=(a,e)=>ar()?a:e,es=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const acct=()=>{try{return JSON.parse(localStorage.getItem(AK)||sessionStorage.getItem(AK)||'null')}catch(e){return null}};
+const guest=()=>{try{return localStorage.getItem(GK)==='1'}catch(e){return false}};
+const MAIL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>';
+const USR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
+const FKM='<span class="fkg-by"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2 8V2h6" stroke="#F5B800" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>FIKKHA</span>';
+function box(){let d=document.getElementById('fkg');if(!d){d=document.createElement('div');d.id='fkg';document.body.appendChild(d)}return d}
+function draw(){if(!st.open)return;const d=box();d.setAttribute('dir',ar()?'rtl':'ltr');d.lang=ar()?'ar':'en';
+ let body;
+ if(st.step==='email'){body=`<h2 class="fkg-t">${GT('الدخول بالبريد الإلكتروني','Sign in with email')}</h2><form class="fkg-form" id="fkgform" autocomplete="on">
+  <label><span>${GT('البريد الإلكتروني','Email')}</span><input id="fkgmail" type="email" inputmode="email" autocomplete="email" dir="ltr" value="${es(st.email)}" placeholder="name@email.com"></label>
+  <label><span>${GT('كلمة المرور','Password')}</span><input id="fkgpass" type="password" autocomplete="current-password" dir="ltr" placeholder="••••••"></label>
+  <label class="fkg-rem"><input type="checkbox" id="fkgrem"${rem?' checked':''}><span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>${GT('تذكّر تسجيل دخولي','Remember me')}</label>
+  ${st.err?`<p class="fkg-err">${es(st.err)}</p>`:''}
+  <button class="fkg-btn pri" type="submit" data-fkg="in"${st.busy?' disabled':''}>${st.busy?GT('لحظة…','One moment…'):GT('دخول','Sign in')}</button>
+  <button class="fkg-btn" type="button" data-fkg="up"${st.busy?' disabled':''}>${GT('إنشاء حساب جديد','Create account')}</button>
+  <div class="fkg-links"><button type="button" data-fkg="reset">${GT('نسيت كلمة المرور؟','Forgot password?')}</button><button type="button" data-fkg="back">${GT('رجوع','Back')}</button></div></form>`}
+ else{body=`<div class="fkg-opts"><button class="fkg-btn pri" data-fkg="email">${MAIL}${GT('الدخول بالبريد الإلكتروني','Sign in with email')}</button><button class="fkg-btn" data-fkg="guest">${USR}${GT('الدخول كضيف','Continue as guest')}</button></div>`}
+ d.innerHTML=`<img class="fkg-bg" src="${FKC.bg}" alt=""><div class="fkg-in">${FKC.langs===false?'':`<button class="fkg-lang" data-fkg="lang">${ar()?'English':'العربية'}</button>`}<div class="fkg-logo${st.step==='email'?' sm':''}" style="background:${FKC.tile}">${FKC.icon()}</div>${body}</div>${FKM}`}
+function show(step){st={step:step||'choose',email:'',err:'',busy:false,open:true};document.documentElement.classList.add('fkg-on');const d=box();d.classList.remove('out');draw();if(step==='email')setTimeout(()=>{const i=document.getElementById('fkgmail');i&&i.focus()},60)}
+function hide(){st.open=false;document.documentElement.classList.remove('fkg-on');const d=document.getElementById('fkg');if(d){d.classList.add('out');setTimeout(()=>{if(!st.open)d.remove()},380)}try{FKC.done&&FKC.done()}catch(e){}}
+async function auth(kind,email,pass){const ep=kind==='up'?'accounts:signUp':kind==='reset'?'accounts:sendOobCode':'accounts:signInWithPassword';
+ const b=kind==='reset'?{requestType:'PASSWORD_RESET',email}:{email,password:pass,returnSecureToken:true};let r,j;
+ try{r=await fetch('https://identitytoolkit.googleapis.com/v1/'+ep+'?key='+FBK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});j=await r.json()}catch(e){throw new Error(GT('تعذّر الاتصال، تأكد من الإنترنت وحاول مرة ثانية.','Couldn’t connect — check your internet and try again.'))}
+ if(!r.ok){const c=(j.error&&j.error.message)||'';throw new Error(/EMAIL_EXISTS/.test(c)?GT('هذا البريد مسجّل مسبقًا، اضغط «دخول».','This email is already registered — tap “Sign in”.'):/INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND/.test(c)?GT('البريد الإلكتروني أو كلمة المرور غير صحيحة.','Wrong email or password.'):/WEAK_PASSWORD/.test(c)?GT('يجب أن تتكون كلمة المرور من ٦ أحرف على الأقل.','Password must be at least 6 characters.'):/INVALID_EMAIL/.test(c)?GT('أدخل بريدًا إلكترونيًا صحيحًا.','Enter a valid email.'):/TOO_MANY/.test(c)?GT('محاولات كثيرة، حاول مرة أخرى بعد قليل.','Too many attempts, try again shortly.'):GT('تعذّر تسجيل الدخول، حاول مرة أخرى.','Couldn’t sign in, please try again.'))}
+ return j}
+function note(m){try{(FKC.toast||window.alert)(m)}catch(e){}}
+async function act(k){
+ if(k==='lang'){FKC.setLang(ar()?'en':'ar');draw();return}
+ if(k==='guest'){try{localStorage.setItem(GK,'1')}catch(e){}hide();return}
+ if(k==='email'){st.step='email';st.err='';draw();setTimeout(()=>{const i=document.getElementById('fkgmail');i&&i.focus()},60);return}
+ if(k==='email2'){show('email');return}
+ if(k==='back'){if(guest()||acct()){hide();return}st.step='choose';st.err='';draw();return}
+ if(k==='out'){try{localStorage.removeItem(AK);sessionStorage.removeItem(AK);localStorage.removeItem(GK)}catch(e){}show();return}
+ {const rb=document.getElementById('fkgrem');if(rb)rem=rb.checked}
+ const em=((document.getElementById('fkgmail')||{}).value||'').trim(),pw=(document.getElementById('fkgpass')||{}).value||'';st.email=em;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){st.err=GT('أدخل بريدًا إلكترونيًا صحيحًا.','Enter a valid email.');draw();return}
+ if(k!=='reset'&&pw.length<6){st.err=GT('يجب أن تتكون كلمة المرور من ٦ أحرف على الأقل.','Password must be at least 6 characters.');draw();return}
+ st.busy=true;st.err='';draw();
+ try{const j=await auth(k,em,pw);st.busy=false;
+  if(k==='reset'){st.err='';draw();note(GT('أرسلنا رابط إعادة تعيين كلمة المرور إلى بريدك','We emailed you a password reset link'));return}
+  try{const rec=JSON.stringify({type:'email',email:j.email||em,uid:j.localId,at:Date.now()});if(rem){localStorage.setItem(AK,rec);sessionStorage.removeItem(AK)}else{sessionStorage.setItem(AK,rec);localStorage.removeItem(AK)}}catch(e){}
+  hide();note(GT('أهلًا فيك! تم تسجيل الدخول','Welcome! You’re signed in'))}
+ catch(e){st.busy=false;st.err=e.message;draw()}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fkg]');if(!b)return;e.preventDefault();e.stopPropagation();act(b.dataset.fkg)},true);
+document.addEventListener('submit',e=>{if(e.target&&e.target.id==='fkgform'){e.preventDefault();e.stopPropagation();act('in')}},true);
+function card(){const a=acct();return `<div class="fkg-card"><b>${GT('الحساب','Account')}</b><p>${a?GT('مسجّل الدخول بـ: ','Signed in as ')+`<span dir="ltr">${es(a.email)}</span>`:GT('أنت ضيف — بياناتك محفوظة على هذا الجهاز فقط.','Guest — your data is saved on this device only.')}</p><div class="fkg-cb">${a?'':`<button class="fkg-sbtn pri" data-fkg="email2">${GT('الدخول بالبريد الإلكتروني','Sign in with email')}</button>`}<button class="fkg-sbtn" data-fkg="out">${GT('تسجيل الخروج','Sign out')}</button></div></div>`}
+return {card,show,acct,redraw:draw};})();
+FKG.isGuest=()=>{try{return localStorage.getItem('fkg_guest_dentscribe')==='1'}catch(e){return false}};
+
+applyPrefs();checkService();
+if(new URLSearchParams(location.search).has('nosplash')){splashOn=false;afterSplash()}else{render();splash()}
+})();
+
+</script>
+</body>
+</html>
