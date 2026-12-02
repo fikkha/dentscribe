@@ -458,6 +458,28 @@ html.fkg-on,html.fkg-on body{overflow:hidden}
 #fkg,.fkg-sbtn.pri{--fkg-acc:#0B8F84}
 #fkg .fkg-logo{background:none!important;box-shadow:0 22px 50px rgba(1,17,61,.3)}
 #fkg .fkg-logo .logo{width:100%!important;height:100%!important;border-radius:0}
+.xrb{background:color-mix(in srgb,var(--yellow) 9%,var(--card2));border:1.5px dashed color-mix(in srgb,var(--yellow) 55%,transparent);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;direction:ltr;text-align:left}
+.xrh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.xrh h4{margin:0;display:flex;align-items:center;gap:6px;font:700 12.5px/1.3 "Readex Pro",sans-serif;color:var(--y-ink)}
+.xrh h4 .ic{width:16px;height:16px}
+.xadd{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 11px;border-radius:10px;background:var(--yellow);color:#2A1C00;font-weight:700;font-size:13px;cursor:pointer;flex:none}
+.xadd .ic{width:16px;height:16px}
+.xnote{margin:0;font-size:12px;color:var(--muted);line-height:1.5;direction:rtl;text-align:right}
+:root[dir=ltr] .xnote{direction:ltr;text-align:left}
+.xri{display:grid;grid-template-columns:38% minmax(0,1fr);gap:8px;background:var(--card);border-radius:12px;padding:6px}
+.xim{border-radius:9px;overflow:hidden;background:#000;aspect-ratio:4/3;display:block;width:100%}
+.xim img{width:100%;height:100%;object-fit:contain;display:block}
+.xtx{display:flex;flex-direction:column;gap:5px;min-width:0}
+.xh{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.xh b{font:800 13px/1.2 Montserrat,sans-serif}
+.xtx textarea{width:100%;border:1.5px solid var(--line);border-radius:9px;background:var(--card2);resize:none;font:14px/1.5 "Readex Pro",sans-serif;color:var(--ink);padding:6px 8px;min-height:60px;outline:none;overflow:hidden}
+.xtx textarea:focus{border-color:var(--acc)}
+.xb{display:flex;gap:5px;flex-wrap:wrap}
+.xb button{min-height:36px;padding:0 9px;border-radius:9px;background:var(--card2);display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600}
+.xb button .ic{width:15px;height:15px}
+.xb button.danger{color:var(--red);margin-inline-start:auto}
+.xb button[disabled]{opacity:.4}
+@media (min-width:760px){.casev .notebox .xrb{grid-column:1/-1}.xri{grid-template-columns:260px minmax(0,1fr)}}
 @media (max-height:700px){.bigrec{width:min(40vw,150px)}.timer{font-size:28px}}
 @media (min-width:760px){
  .home .recb,.home .eod,.home .svc{flex:none;height:110px}
@@ -521,6 +543,7 @@ const P={
  server:'<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/>',
  text:'<path d="M17 6.1H3M21 12.1H3M15.1 18H3"/>',
  edit:'<path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+ scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1.5"/>',
  cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'
 };
 const ic=(n,c)=>`<svg class="ic${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
@@ -560,20 +583,45 @@ function applyPrefs(){const r=document.documentElement;r.lang=S.set.ui;r.dir=S.s
 mq&&mq.addEventListener&&mq.addEventListener('change',()=>{applyPrefs()});
 
 /* ---------- audio store (IndexedDB) ---------- */
-let dbp=null;function db(){if(dbp)return dbp;dbp=new Promise((res,rej)=>{const r=indexedDB.open('dentscribe',1);r.onupgradeneeded=()=>r.result.createObjectStore('audio');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return dbp}
+let dbp=null;function db(){if(dbp)return dbp;dbp=new Promise((res,rej)=>{const r=indexedDB.open('dentscribe',2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('audio'))d.createObjectStore('audio');if(!d.objectStoreNames.contains('img'))d.createObjectStore('img')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return dbp}
 async function audioPut(id,blob){const d=await db();return new Promise((res,rej)=>{const t=d.transaction('audio','readwrite');t.objectStore('audio').put(blob,id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
 async function audioGet(id){try{const d=await db();return await new Promise(res=>{const r=d.transaction('audio').objectStore('audio').get(id);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}catch(e){return null}}
 async function audioDel(id){try{const d=await db();await new Promise(res=>{const t=d.transaction('audio','readwrite');t.objectStore('audio').delete(id);t.oncomplete=res;t.onerror=res})}catch(e){}}
+async function imgPut(id,blob){const d=await db();return new Promise((res,rej)=>{const t=d.transaction('img','readwrite');t.objectStore('img').put(blob,id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+async function imgGet(id){try{const d=await db();return await new Promise(res=>{const r=d.transaction('img').objectStore('img').get(id);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}catch(e){return null}}
+async function imgDel(id){try{const d=await db();await new Promise(res=>{const t=d.transaction('img','readwrite');t.objectStore('img').delete(id);t.oncomplete=res;t.onerror=res})}catch(e){}IMGURL.has(id)&&URL.revokeObjectURL(IMGURL.get(id));IMGURL.delete(id);IMGBIN.delete(id)}
+/* radiograph images: object URLs for the screen, raw JPEG bytes for the PDF */
+const IMGURL=new Map(),IMGBIN=new Map();
+async function loadImgs(c){if(!c||!c.xr)return;let changed=false;for(const x of c.xr){if(IMGURL.has(x.id)&&IMGBIN.has(x.id))continue;const b=await imgGet(x.id);if(!b)continue;
+ if(!IMGURL.has(x.id)){IMGURL.set(x.id,URL.createObjectURL(b));changed=true}
+ if(!IMGBIN.has(x.id)){const u=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));IMGBIN.set(x.id,s)}}
+ if(changed&&route==='case'&&curId===c.id)document.querySelectorAll('img[data-xid]').forEach(im=>{const u=IMGURL.get(im.dataset.xid);if(u&&im.src!==u)im.src=u})}
+function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));const w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
+ const cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);cv.toBlob(b=>b?res({blob:b,w,h}):rej(new Error('image')),'image/jpeg',.9)};
+ im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error(T('ما قدرنا نفتح الصورة','Could not open the image')))};im.src=u})}
+async function addXrays(files){const c=getCase(curId);if(!c)return;c.xr=c.xr||[];const added=[];
+ for(const f of files){if(!/^image\//.test(f.type||'image/')){continue}try{const {blob,w,h}=await shrink(f);const id='x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await imgPut(id,blob);IMGURL.set(id,URL.createObjectURL(blob));
+  const x={id,w,h,obs:'',status:'new',edited:false,ok:false,err:'',at:Date.now()};c.xr.push(x);added.push(x)}catch(e){toast(String(e.message||e))}}
+ save();render();loadImgs(c);if(visionOn()&&c.status!=='processing')added.forEach(x=>analyzeXray(c.id,x.id))}
+const visionOn=()=>live()&&!!SVC.vision;
+const XRAY={async analyze(blob,context){const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
+  const r=await fetch(api()+'/xray',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:b64,mediaType:'image/jpeg',context})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('xray '+r.status));return String(j.observations||'').trim()}};
+async function analyzeXray(cid,xid){const c=getCase(cid);const x=c&&c.xr&&c.xr.find(y=>y.id===xid);if(!x)return;
+ if(!visionOn()){toast(T('الوضع التجريبي: تحليل الأشعة غير موصول','Demo mode: radiograph analysis not connected'));return}
+ const b=await imgGet(xid);if(!b)return;x.status='busy';x.err='';save();softRender();
+ try{const ctx=SEC.map(s=>{const v=((c.note||{})[s[0]]||'').trim();return v?s[1]+': '+v:''}).filter(Boolean).join('\n')||(c.transcript||'');const o=await XRAY.analyze(b,ctx);if(x.obs.trim()&&x.edited){x.pending=o}else{x.obs=o;x.edited=false;x.ok=false}x.status='draft';save();softRender();
+  if(x.pending)sheet(`<h3>${T('وصلت مسودة جديدة','New draft ready')}</h3><p class="note">${T('عدّلت ملاحظات هالصورة بيدك، فما استبدلناها. تبي تستبدلها بالمسودة الجديدة؟','You edited this image’s observations, so we did not replace them. Replace them with the new draft?')}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-act="xKeep" data-x="${xid}">${T('خلّ تعديلي','Keep mine')}</button><button class="btn" data-act="xTake" data-x="${xid}">${T('استبدل','Replace')}</button></div>`,true)}
+ catch(e){x.status='error';x.err=String(e.message||e);save();softRender()}}
 
 /* ---------- service adapters ----------
    SVC talks only to OUR server (Cloudflare Worker). The worker holds the keys and picks the providers
    (speech-to-text: Azure / OpenAI · note: Anthropic / OpenAI). Swap providers there, not here. */
-const SVC={state:'checking',stt:null,note:null,err:''};
+const SVC={state:'checking',stt:null,note:null,vision:null,err:''};
 const api=()=>(S.set.api||API_DEFAULT).replace(/\/+$/,'');
 function withTimeout(p,ms){return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))])}
 async function checkService(){SVC.state='checking';SVC.err='';softRender();
  try{const r=await withTimeout(fetch(api()+'/health',{cache:'no-store'}),7000);const j=await r.json();
-  SVC.stt=j.stt||null;SVC.note=j.note||null;SVC.state=(j.ok&&j.stt&&j.note)?'live':'demo';if(SVC.state==='demo')SVC.err=T('الخادم شغّال بس مفاتيح الخدمات ما انضافت بعد.','Server is up, but provider keys are not set yet.')}
+  SVC.stt=j.stt||null;SVC.note=j.note||null;SVC.vision=j.vision||null;SVC.state=(j.ok&&j.stt&&j.note)?'live':'demo';if(SVC.state==='demo')SVC.err=T('الخادم شغّال بس مفاتيح الخدمات ما انضافت بعد.','Server is up, but provider keys are not set yet.')}
  catch(e){SVC.state='demo';SVC.stt=SVC.note=null;SVC.err=T('ما قدرنا نوصل لخادم DentScribe.','Could not reach the DentScribe server.')}
  softRender()}
 const live=()=>SVC.state==='live';
@@ -591,7 +639,7 @@ async function processCase(id){const c=getCase(id);if(!c)return;
   const sec=await NOTE.generate(c.transcript);const n=emptyNote();SEC.forEach(s=>{n[s[0]]=String(sec[s[0]]||'').trim()});
   c.note=n;c.status='draft';c.genAt=Date.now();save();
   if(!S.set.keepAudio){await audioDel(id);c.hasAudio=false;save()}
-  softRender();toast(T(`Case ${c.n} جاهزة للمراجعة`,`Case ${c.n} is ready to review`))}
+  (c.xr||[]).forEach(x=>{if(!x.obs.trim()&&visionOn())analyzeXray(c.id,x.id)});softRender();toast(T(`Case ${c.n} جاهزة للمراجعة`,`Case ${c.n} is ready to review`))}
  catch(e){c.status='error';c.err=String(e.message||e);save();softRender()}}
 
 /* ---------- recorder (16 kHz mono WAV) ---------- */
@@ -661,7 +709,7 @@ function render(){applyPrefs();
  let h='';const tabs=route!=='case'&&!(route==='record'&&REC.on);
  if(route==='home')h=home();else if(route==='cases')h=cases();else if(route==='record')h=recorder();else if(route==='case')h=caseView();else if(route==='export')h=exporter();else if(route==='settings')h=settings();
  app.innerHTML=h+(tabs?tabbar():'');
- if(route==='case')sizeAreas();
+ if(route==='case'){sizeAreas();loadImgs(getCase(curId))}if(route==='export')dayCases(viewDay||today()).forEach(loadImgs);
  if(route==='home'&&!splashOn&&!S.seen.name&&!document.getElementById('dim')&&!document.getElementById('fkg'))setTimeout(nameCard,250)}
 function tabbar(){const b=(r,i,l)=>`<button class="${route===r?'on':''}" data-go="${r}" aria-label="${l}">${ic(i)}<span>${l}</span></button>`;
  return `<nav class="tabs" aria-label="${T('التنقل','Navigation')}">${b('cases','cases',T('الحالات','Cases'))}${b('record','mic',T('تسجيل','Record'))}<button class="hm" data-go="home" aria-label="${T('الرئيسية','Home')}">${ic('home')}</button>${b('export','pdf',T('التصدير','Export'))}${b('settings','gear',T('الإعدادات','Settings'))}</nav>`}
@@ -727,9 +775,19 @@ function caseBanner(c){
  if(c.demo)return `<div class="banner demo">${ic('info')}<span>${T('حالة وهمية للتجربة — مو مريض حقيقي.','Fictional demo case — not a real patient.')}</span></div>`;
  if(c.status==='recorded'&&!live())return `<div class="banner demo">${ic('alert')}<span>${T('وضع تجريبي: ما في خدمة تحويل موصولة، فالملاحظة ما انولدت. اكتبها بيدك، أو اضغط «ولّد الملاحظة» بعد ما تنوصل الخدمة.','Demo mode: no transcription service is connected, so no note was generated. Type it yourself, or tap “Generate note” once the service is connected.')}</span></div>`;
  return ''}
+function xrBlock(c){const xs=c.xr||[];
+ const items=xs.map((x,k)=>{const busy=x.status==='busy';const u=IMGURL.get(x.id)||'';
+  return `<div class="xri"><button class="xim" data-xview="${x.id}" aria-label="${T('كبّر الصورة','Enlarge image')}"><img data-xid="${x.id}" ${u?`src="${u}"`:''} alt="Radiograph ${k+1}"></button>
+  <div class="xtx"><div class="xh"><b>Radiograph ${k+1}</b><span class="pill ${x.ok?'rev':busy?'busy':x.status==='error'?'err':'draft'}"><i></i>${x.ok?T('بالتقرير','In report'):busy?T('نحلل…','Analysing…'):x.status==='error'?T('خطأ','Error'):x.obs?T('مو بالتقرير','Not in report'):T('بدون تحليل','Not analysed')}</span></div>
+  ${busy?`<div class="banner busy" style="padding:6px 9px"><span class="spin"></span><span>${T('نقرا الصورة…','Reading the image…')}</span></div>`:''}
+  ${x.status==='error'?`<div class="banner err" style="padding:6px 9px">${es(x.err)}</div>`:''}
+  <textarea data-xobs="${x.id}" rows="3" placeholder="${visionOn()?T('اضغط «حلّل» عشان نراجع الأشعة…','Tap “Analyse” to review the X-ray…'):T('اكتب ملاحظاتك على الصورة (التحليل الآلي غير موصول)','Type your observations (automatic analysis not connected)')}" ${busy?'disabled':''} lang="en" dir="ltr">${es(x.obs)}</textarea>
+  <div class="xb">${visionOn()&&!busy?`<button data-act="xAnalyse" data-x="${x.id}">${ic('spark')}${x.obs?T('أعد التحليل','Re-analyse'):T('حلّل','Analyse')}</button>`:''}<button data-act="xOk" data-x="${x.id}" ${busy||!x.obs.trim()?'disabled':''}>${ic(x.ok?'x':'check')}${x.ok?T('شيلها من التقرير','Remove from report'):T('أضفها للتقرير','Add to report')}</button><button class="danger" data-act="xDel" data-x="${x.id}" aria-label="${T('احذف الصورة','Delete image')}">${ic('trash')}</button></div></div></div>`}).join('');
+ return `<div class="xrb"><div class="xrh"><h4>${ic('scan')}<span>Radiographs — AI review</span></h4><label class="xadd">${ic('plus')}${T('أضف أشعة','Add X-ray')}<input type="file" id="xrIn" accept="image/*" multiple hidden></label></div>
+ ${xs.length?`<p class="xnote">${T('مراجعة الأشعة مقابل كلامك: هل تبيّن اللي ذكرته، وأي إضافة لاحظها. منفصلة عن ملاحظتك وما تدخل التقرير إلا إذا ضغطت «أضفها للتقرير». مو تشخيص — (*) = غير متأكد.','The X-ray is reviewed against your dictation: whether it shows what you described, plus any additions. Kept separate from your note and only goes into the report if you tap “Add to report”. Not a diagnosis — (*) = uncertain.')}</p>${items}`:`<p class="xnote">${T('أرفق صورة أشعة أو أكثر لهالحالة.','Attach one or more radiographs to this case.')}</p>`}</div>`}
 function caseView(){const c=getCase(curId);if(!c){route='cases';return cases()}
  const busy=c.status==='processing';
- const secs=SEC.map((s,i)=>{const v=(c.note&&c.note[s[0]])||'';return `<div class="sec"><h4><span>${i+1}</span>${s[1]}</h4><textarea data-sec="${s[0]}" rows="1" placeholder="—" ${busy?'disabled':''} spellcheck="true" lang="en">${es(v)}</textarea>${/[؀-ۿ]/.test(v)?`<div class="ar">${T('الملاحظة لازم تكون بالإنجليزي — الـ PDF ما يطبع الحروف العربية.','Notes must be in English — the PDF can’t print Arabic letters.')}</div>`:''}</div>`}).join('');
+ const secs=SEC.map((s,i)=>{const v=(c.note&&c.note[s[0]])||'';return (i===4?xrBlock(c):'')+`<div class="sec"><h4><span>${i+1}</span>${s[1]}</h4><textarea data-sec="${s[0]}" rows="1" placeholder="—" ${busy?'disabled':''} spellcheck="true" lang="en">${es(v)}</textarea>${/[؀-ۿ]/.test(v)?`<div class="ar">${T('الملاحظة لازم تكون بالإنجليزي — الـ PDF ما يطبع الحروف العربية.','Notes must be in English — the PDF can’t print Arabic letters.')}</div>`:''}</div>`}).join('');
  return `<section class="scr noTabs casev">${caseHead(c)}
  <div class="lab"><input class="in" id="caseLabel" maxlength="40" value="${es(c.label||'')}" placeholder="${T('معرّف اختياري — بدون اسم المريض','Optional label — no patient name')}" dir="auto"><span class="pill">${ic('cal').replace('class="ic"','class="ic" style="width:14px;height:14px"')}${fmtTime(c.created)}${c.dur?' · '+fmtDur(c.dur):''}</span></div>
  <div class="cbar">
@@ -743,7 +801,7 @@ function caseView(){const c=getCase(curId);if(!c){route='cases';return cases()}
  <div class="notebox card">${secs}</div>
  <div class="cfoot"><button class="btn ${c.status==='reviewed'?'ghost':''}" data-act="review" ${busy?'disabled':''}>${ic('check')}${c.status==='reviewed'?T('تمت المراجعة ✓','Reviewed ✓'):T('تمت المراجعة','Mark reviewed')}</button><button class="btn yel" data-act="onePdf" ${busy?'disabled':''}>${ic('share')}PDF</button></div>
  </section>`}
-function sizeAreas(){document.querySelectorAll('.sec textarea').forEach(a=>{a.style.height='auto';a.style.height=Math.max(24,a.scrollHeight)+'px'})}
+function sizeAreas(){document.querySelectorAll('.xtx textarea').forEach(a=>{a.style.height='auto';a.style.height=Math.max(60,a.scrollHeight)+'px'});document.querySelectorAll('.sec textarea').forEach(a=>{a.style.height='auto';a.style.height=Math.max(24,a.scrollHeight)+'px'})}
 
 /* ---------- export ---------- */
 let SEL=new Set(),SELDAY=null;const PDFS=new Map();
@@ -795,17 +853,26 @@ function buildPdf(c){
    const r=winStr(`Case ${c.n}  |  ${date}`);txt(W-M-tw(r,false,10),H-25,r,false,10,'#BFD0EE');y=H-68}};
  const newPage=()=>{pages.push(ops);header(false)};
  header(true);
- SEC.forEach((s,i)=>{const head=`${i+1}. ${s[1]}`;const body=winStr(((c.note&&c.note[s[0]])||'').trim());const lines=body?wrap(body,false,10.5,CW-12):['-'];
+ const ims=[];SEC.forEach((s,i)=>{const head=`${i+1}. ${s[1]}`;const body=winStr(((c.note&&c.note[s[0]])||'').trim());const lines=body?wrap(body,false,10.5,CW-12):['-'];
   if(y-34<60)newPage();
   ops+=`${rgb('#EEF2F8')} rg ${M} ${y-7} ${CW} 21 re f\n${rgb('#0B8F84')} rg ${M} ${y-7} 3 21 re f\n`;txt(M+10,y,winStr(head),true,11,"#01113D");y-=24;
-  lines.forEach(l=>{if(y<60){newPage()}txt(M+8,y,l,false,10.5,body?'#0B1638':'#9AA4B8');y-=15});y-=10});
+  lines.forEach(l=>{if(y<60){newPage()}txt(M+8,y,l,false,10.5,body?'#0B1638':'#9AA4B8');y-=15});
+  if(i===3)(c.xr||[]).forEach((x,k)=>{const bin=IMGBIN.get(x.id);const obs=x.ok?winStr((x.obs||'').trim()):'';if(!bin&&!obs)return;
+   const iw=bin?150:0,ih=bin?Math.min(130,150*x.h/x.w):0,dw=bin?ih*x.w/x.h:0;const tx=M+8+(bin?dw+14:0),tw2=W-M-tx;
+   const ol=obs?wrap(obs,false,9.5,tw2):[];const hdr=obs?`Radiograph ${k+1} - AI-assisted radiographic review, accepted by the dentist`:`Radiograph ${k+1}`;
+   const hl=wrap(hdr,true,8.5,tw2);const need=Math.max(ih,hl.length*11+ol.length*13)+14;if(y-need<60)newPage();
+   const top=y+4;if(bin){const nm='Im'+(ims.length+1);ims.push({nm,bin,w:x.w,h:x.h});ops+=`q ${dw.toFixed(2)} 0 0 ${ih.toFixed(2)} ${M+8} ${(top-ih).toFixed(2)} cm /${nm} Do Q\n${rgb('#DAE1EC')} RG 0.6 w ${M+8} ${(top-ih).toFixed(2)} ${dw.toFixed(2)} ${ih.toFixed(2)} re S\n`}
+   let yy=top-9;hl.forEach(l=>{txt(tx,yy,l,true,8.5,'#0B8F84');yy-=11});yy-=2;ol.forEach(l=>{txt(tx,yy,l,false,9.5,obs?'#0B1638':'#9AA4B8');yy-=13});
+   y=Math.min(top-ih,yy)-12});
+  y-=10});
  pages.push(ops);
  const n=pages.length;const footer=(i)=>{let f='';const t1=winStr('Draft generated with DentScribe. To be reviewed by the treating dentist before use.');const t2=`Page ${i+1} of ${n}`;
   f+=`${rgb('#DAE1EC')} RG 0.6 w ${M} 46 m ${W-M} 46 l S\n`;f+=`BT ${rgb('#57627C')} rg /F1 8 Tf ${M} 32 Td (${pesc(t1)}) Tj ET\n`;f+=`BT ${rgb('#57627C')} rg /F1 8 Tf ${(W-M-tw(t2,false,8)).toFixed(2)} 32 Td (${pesc(t2)}) Tj ET\n`;return f};
  /* assemble */
  const objs=[];const add=s=>{objs.push(s);return objs.length};
  const cat=add(''),pgs=add(''),f1=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'),f2=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
- const kids=[];pages.forEach((p,i)=>{const st=p+footer(i);const cs=add(`<< /Length ${st.length} >>\nstream\n${st}endstream`);kids.push(add(`<< /Type /Page /Parent ${pgs} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> >> /Contents ${cs} 0 R >>`))});
+ const xo=ims.map(m=>`/${m.nm} ${add(`<< /Type /XObject /Subtype /Image /Width ${m.w} /Height ${m.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${m.bin.length} >>\nstream\n${m.bin}\nendstream`)} 0 R`).join(' ');
+ const kids=[];pages.forEach((p,i)=>{const st=p+footer(i);const cs=add(`<< /Length ${st.length} >>\nstream\n${st}endstream`);kids.push(add(`<< /Type /Page /Parent ${pgs} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >>${xo?` /XObject << ${xo} >>`:''} >> /Contents ${cs} 0 R >>`))});
  objs[cat-1]=`<< /Type /Catalog /Pages ${pgs} 0 R >>`;objs[pgs-1]=`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`;
  const info=add(`<< /Title (${pesc(winStr('DentScribe Case '+c.n+' '+c.day))}) /Producer (DentScribe - FIKKHA) >>`);
  let out='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const offs=[];objs.forEach((o,i)=>{offs.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
@@ -818,7 +885,7 @@ function download(f){const u=URL.createObjectURL(f);const a=document.createEleme
 async function shareFiles(files){
  if(navigator.canShare&&navigator.share){try{if(navigator.canShare({files})){await navigator.share({files,title:'DentScribe'});return}}catch(e){if(e&&e.name==='AbortError')return}}
  files.forEach((f,i)=>setTimeout(()=>download(f),i*400));toast(T('المشاركة مو مدعومة هني — نزّلنا الملفات بدالها','Sharing isn’t supported here — files downloaded instead'))}
-function exportCases(ids,mode){const fs=ids.map(getCase).filter(Boolean).map(c=>{const f=pdfFile(c);c.pdfAt=Date.now();return f});save();if(!fs.length)return;
+async function exportCases(ids,mode){const cs0=ids.map(getCase).filter(Boolean);if(cs0.some(c=>(c.xr||[]).some(x=>!IMGBIN.has(x.id)))){for(const c of cs0)await loadImgs(c)}const fs=ids.map(getCase).filter(Boolean).map(c=>{const f=pdfFile(c);c.pdfAt=Date.now();return f});save();if(!fs.length)return;
  if(mode==='down'){fs.forEach((f,i)=>setTimeout(()=>download(f),i*400));return}shareFiles(fs)}
 
 /* ---------- settings ---------- */
@@ -844,7 +911,7 @@ function settings(){const tab=(k,l)=>`<button class="${setTab===k?'on':''}" data
 
 /* ---------- demo (fictional) ---------- */
 const DEMO=[
- {label:'DEMO-A',dur:94,note:{s1:'Medically fit. No known drug allergies. No current medications. Alert: none. MH updated today.',s2:'C/C: pain in the lower left back tooth for 3 days, worse with cold and at night. H/C: intermittent pain started 1 week ago. Dental history: last check-up 1 year ago.',s3:'EOE: no swelling, no lymphadenopathy, TMJ normal. IOE: deep distal caries on 36, TTP positive*, gingiva normal, fair oral hygiene.',s4:'PA X-ray of 36: deep caries approaching the pulp, no periapical radiolucency.',s5:'C/C: symptomatic irreversible pulpitis on 36. Other findings: early occlusal caries on 37.',s6:'Pulpotomy done on 36 under LA (2% lidocaine 1:100,000, 1 carpule), temporary restoration placed. No referral.',s7:'N/V: 1 week for RCT on 36. Recommendations: soft diet, analgesics as needed, fluoride toothpaste.'}},
+ {label:'DEMO-A',dur:94,note:{s1:'Medically fit. No known drug allergies. No current medications. Alert: none. MH updated today.',s2:'C/C: pain in the lower left back tooth for 3 days, worse with cold and at night. H/C: intermittent pain started 1 week ago. Dental history: last check-up 1 year ago.',s3:'EOE: no swelling, no lymphadenopathy, TMJ normal. IOE: deep distal caries on 36, TTP positive*, gingiva normal, fair oral hygiene.',s4:'PA X-ray of 36: deep caries approaching the pulp, no periapical radiolucency.',s5:'C/C: symptomatic irreversible pulpitis on 36. Other findings: early occlusal caries on 37.',s6:'Pulpotomy done on 36 under LA, temporary restoration placed. No referral.',s7:'N/V: 1 week for RCT on 36. Recommendations: soft diet, fluoride toothpaste. Rx: Ibuprofen (Brufen).'}},
  {label:'DEMO-B',dur:61,note:{s1:'Asthma, uses salbutamol inhaler as needed. Alert: bring inhaler to every visit. No allergies.',s2:'C/C: routine check-up and cleaning. No pain. Dental history: regular attender.',s3:'EOE: NAD. IOE: generalized plaque and calculus on lower anteriors, BOP in lower anterior region, no caries detected.',s4:'Bitewings taken: no interproximal caries.',s5:'Plaque-induced gingivitis.',s6:'Full-mouth scaling and polishing. OHI given.',s7:'N/V: 6 months recall. Recommendations: interdental cleaning daily.'}},
  {label:'',dur:48,note:{s1:'Medically fit.',s2:'C/C: broken upper front tooth after a fall yesterday.',s3:'IOE: 11 enamel-dentine fracture, no pulp exposure, mobility within normal limits.',s4:'PA X-ray of 11: no root fracture.',s5:'Uncomplicated crown fracture of 11.',s6:'Composite build-up of 11.',s7:'N/V: 2 weeks for vitality test of 11.'}}];
 function addDemo(){const k=today();let n=dayCases(k).reduce((m,x)=>Math.max(m,x.n),0);
@@ -862,6 +929,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-go]
  if(ds.sel){SEL.has(ds.sel)?SEL.delete(ds.sel):SEL.add(ds.sel);render();return}
  if(ds.pshare){exportCases([ds.pshare],'share');return}
  if(ds.pdown){exportCases([ds.pdown],'down');return}
+ if(ds.xview){const u=IMGURL.get(ds.xview);if(u)sheet(`<img src="${u}" alt="" style="width:100%;max-height:70vh;object-fit:contain;background:#000;border-radius:14px"><button class="btn ghost" data-act="close">${T('إغلاق','Close')}</button>`);return}
  if(ds.svc){setTab='service';go('settings');return}
  if(ds.tab){setTab=ds.tab;render();return}
  if(ds.theme){S.set.theme=ds.theme;save();render();return}
@@ -886,7 +954,13 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-go]
  if(a==='transcript'&&c){sheet(`<h3>${T('النص المسموع','Transcript')}</h3><div class="note" dir="auto" style="max-height:50vh;overflow:auto;white-space:pre-wrap;color:var(--ink)">${es(c.transcript)}</div><button class="btn ghost" data-act="close">${T('إغلاق','Close')}</button>`);return}
  if(a==='dropAudio'&&c){audioDel(c.id).then(()=>{c.hasAudio=false;save();render();toast(T('انحذف التسجيل','Recording deleted'))});return}
  if(a==='delCase'&&c){delCaseSheet(c);return}
- if(a==='delDo'){const id=ds.id;audioDel(id);S.cases=S.cases.filter(x=>x.id!==id);save();closeSheet();route='cases';render();toast(T('انحذفت الحالة','Case deleted'));return}
+ if(a==='delDo'){const id=ds.id;audioDel(id);((getCase(id)||{}).xr||[]).forEach(x=>imgDel(x.id));S.cases=S.cases.filter(x=>x.id!==id);save();closeSheet();route='cases';render();toast(T('انحذفت الحالة','Case deleted'));return}
+ if(a==='xAnalyse'&&c){const x=(c.xr||[]).find(y=>y.id===ds.x);if(x&&x.obs.trim()&&x.edited){sheet(`<h3>${T('نعيد التحليل؟','Re-analyse?')}</h3><p class="note">${T('بتوصلك مسودة جديدة، وبنسألك قبل ما نستبدل تعديلك.','You will get a new draft, and we will ask before replacing your edits.')}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-act="close">${T('إلغاء','Cancel')}</button><button class="btn" data-act="xGo" data-x="${ds.x}">${T('حلّل','Analyse')}</button></div>`,true);return}analyzeXray(c.id,ds.x);return}
+ if(a==='xGo'&&c){closeSheet();analyzeXray(c.id,ds.x);return}
+ if((a==='xTake'||a==='xKeep')&&c){const x=(c.xr||[]).find(y=>y.id===ds.x);if(x){if(a==='xTake'){x.obs=x.pending||x.obs;x.edited=false;x.ok=false}delete x.pending;save()}closeSheet();render();return}
+ if(a==='xOk'&&c){const x=(c.xr||[]).find(y=>y.id===ds.x);if(x){x.ok=!x.ok;save();render()}return}
+ if(a==='xDel'&&c){sheet(`<h3>${T('حذف صورة الأشعة؟','Delete radiograph?')}</h3><p class="note">${T('بتنحذف الصورة وملاحظاتها من هالحالة.','The image and its observations will be removed from this case.')}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-act="close">${T('إلغاء','Cancel')}</button><button class="btn" style="background:var(--red);color:#fff" data-act="xDelDo" data-x="${ds.x}">${T('احذف','Delete')}</button></div>`,true);return}
+ if(a==='xDelDo'&&c){imgDel(ds.x);c.xr=(c.xr||[]).filter(y=>y.id!==ds.x);save();closeSheet();render();return}
  if(a==='review'&&c){c.status=c.status==='reviewed'?'draft':'reviewed';save();render();return}
  if(a==='onePdf'&&c){exportCases([c.id],'share');return}
  if(a==='selAll'){const l=dayCases(viewDay||today());SEL=SEL.size===l.length?new Set():new Set(l.map(x=>x.id));render();return}
@@ -897,16 +971,17 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-go]
  if(a==='replayIntro'){splashOn=true;splash();return}
  if(a==='aboutApp'){sheet(`${LOGO()}<h3 style="text-align:center">${WM.replace('<b>','<b style="color:var(--ink)">')}</h3><p class="note" style="text-align:center">${T('تسجّل قصة كل مريض بصوتك، وتطلع لك ملاحظة طبية بالإنجليزي على أقسام العيادة، وآخر اليوم PDF مستقل لكل حالة. نسخة تجريبية غير معتمدة لبيانات المرضى.','Dictate each patient’s story, get an English clinical note in the clinic sections, and one PDF per case at the end of the day. Trial version, not approved for patient data.')}</p><p class="note" style="text-align:center">${T('فكرة وتطوير: عبدالرحمن الفهد','Idea & development: Abdulrahman Al-Fahad')} · FIKKHA</p><button class="btn ghost" data-act="close">${T('إغلاق','Close')}</button>`,true);return}
  if(a==='wipe'){sheet(`<h3>${T('حذف كل البيانات؟','Delete all data?')}</h3><p class="note">${T('بتنحذف كل الحالات والتسجيلات والإعدادات من هذا الجهاز.','All cases, recordings and settings on this device will be deleted.')}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-act="close">${T('إلغاء','Cancel')}</button><button class="btn" style="background:var(--red);color:#fff" data-act="wipeDo">${T('احذف الكل','Delete all')}</button></div>`,true);return}
- if(a==='wipeDo'){S.cases.forEach(x=>audioDel(x.id));const ui=S.set.ui;S=JSON.parse(JSON.stringify(DEF));S.set.ui=ui;S.seen.notice=true;S.seen.about=true;save();closeSheet();route='home';render();return}
+ if(a==='wipeDo'){S.cases.forEach(x=>{audioDel(x.id);(x.xr||[]).forEach(y=>imgDel(y.id))});const ui=S.set.ui;S=JSON.parse(JSON.stringify(DEF));S.set.ui=ui;S.seen.notice=true;S.seen.about=true;save();closeSheet();route='home';render();return}
 });
 document.addEventListener('input',e=>{const t=e.target;const c=getCase(curId);
  if(t.dataset.sec&&c){c.note=c.note||emptyNote();c.note[t.dataset.sec]=t.value;c.edited=true;if(c.status==='recorded'||c.status==='error')c.status='draft';save();t.style.height='auto';t.style.height=Math.max(24,t.scrollHeight)+'px';refreshCaseHead();
   const box=t.parentElement;const has=/[؀-ۿ]/.test(t.value);let w=box.querySelector('.ar');if(has&&!w){w=document.createElement('div');w.className='ar';w.textContent=T('الملاحظة لازم تكون بالإنجليزي — الـ PDF ما يطبع الحروف العربية.','Notes must be in English — the PDF can’t print Arabic letters.');box.appendChild(w)}else if(!has&&w)w.remove()}
+ if(t.dataset.xobs&&c){const x=(c.xr||[]).find(y=>y.id===t.dataset.xobs);if(x){x.obs=t.value;x.edited=true;x.ok=false;save();t.style.height='auto';t.style.height=Math.max(60,t.scrollHeight)+'px'}}
  if(t.id==='caseLabel'&&c){c.label=t.value.trim();save()}
  if(t.id==='nmEdit'){S.name=t.value.trim();save()}
  if(t.id==='dentist'){S.set.dentist=t.value.trim();save()}
  if(t.id==='clinic'){S.set.clinic=t.value.trim();save()}});
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='apiUrl'){S.set.api=t.value.trim()||API_DEFAULT;save();checkService()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='xrIn'){const fs=[...(t.files||[])];t.value='';if(fs.length)addXrays(fs);return}if(t.id==='apiUrl'){S.set.api=t.value.trim()||API_DEFAULT;save();checkService()}});
 document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement||!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){if(route!=='case')return}},0));
 window.addEventListener('resize',()=>{if(route==='case')sizeAreas()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
