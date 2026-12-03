@@ -493,10 +493,10 @@ html.fkg-on,html.fkg-on body{overflow:hidden}
  .casev .notebox .sec:first-child{grid-column:1/-1}
  .xpv{width:100%;max-width:820px;margin:0 auto}
  .cbar button{flex:1 1 0;flex-direction:row;gap:6px;font-size:13px}
- .row .sc{grid-template-columns:repeat(4,minmax(0,1fr))}
- .row .sc>.tile:nth-child(4){display:flex}
  .recs{max-width:820px;width:100%;margin:0 auto}
 }
+@media (min-width:760px){.set{flex:0 1 auto}}
+@media (min-width:1100px){.row .sc{grid-template-columns:repeat(4,minmax(0,1fr))}.row .sc>.tile:nth-child(4){display:flex}}
 
 </style>
 </head>
@@ -579,6 +579,10 @@ function fmtDay(k){const [y,m,d]=k.split('-').map(Number);const dt=new Date(y,m-
 const fmtTime=ts=>{try{return new Date(ts).toLocaleTimeString(S.set.ui==='en'?'en-GB':'ar-KW',{hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
 const fmtDur=s=>{s=Math.round(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const STAT={new:['جديدة','New',''],recorded:['مسجّلة','Recorded','busy'],processing:['جاري التحويل','Processing','busy'],draft:['مسودة','Draft','draft'],reviewed:['تمت المراجعة','Reviewed','rev'],error:['خطأ','Error','err']};
+const stL=c=>{const s=STAT[c.status]||STAT.new;return T(s[0],s[1])};
+const nC=n=>S.set.ui==='en'?(n===1?'1 case':n+' cases'):(n===1?'حالة وحدة':n===2?'حالتين':n+' حالات');
+const hasAr=s=>/[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/.test(s||'');
+const isIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const pill=c=>{const s=STAT[c.status]||STAT.new;return `<span class="pill ${s[2]}"><i></i>${T(s[0],s[1])}</span>${c.demo?`<span class="pill demo">${T('تجريبي','Demo')}</span>`:''}`};
 
 /* ---------- theme / lang ---------- */
@@ -652,9 +656,12 @@ async function processCase(id){const c=getCase(id);if(!c)return;
 const REC={on:false,t0:0,chunks:[],ctx:null,stream:null,node:null,src:null,lvl:0,timer:null,wake:null,max:600};
 async function recStart(){if(REC.on)return;
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast(T('متصفحك ما يدعم التسجيل','Your browser cannot record audio'));return}
+ /* create + resume the AudioContext inside the tap (iOS keeps it suspended otherwise → silent recording) */
+ const AC=window.AudioContext||window.webkitAudioContext;try{REC.ctx=new AC();REC.ctx.resume().catch(()=>{})}catch(e){REC.ctx=null}
  try{REC.stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
- catch(e){sheet(`<h3>${T('نحتاج إذن المايكروفون','Microphone permission needed')}</h3><p class="note">${T('اسمح لـ DentScribe يستخدم المايكروفون من إعدادات المتصفح ثم حاول مرة ثانية.','Allow DentScribe to use the microphone in your browser settings, then try again.')}</p><button class="btn" data-act="close">${T('تمام','OK')}</button>`);return}
- const AC=window.AudioContext||window.webkitAudioContext;REC.ctx=new AC();try{await REC.ctx.resume()}catch(e){}
+ catch(e){try{REC.ctx&&REC.ctx.close()}catch(_){}REC.ctx=null;sheet(`<h3>${T('نحتاج إذن المايكروفون','Microphone permission needed')}</h3><p class="note">${T('اسمح لـ DentScribe يستخدم المايكروفون من إعدادات المتصفح ثم حاول مرة ثانية.','Allow DentScribe to use the microphone in your browser settings, then try again.')}</p><button class="btn" data-act="close">${T('تمام','OK')}</button>`);return}
+ if(!REC.ctx)REC.ctx=new AC();try{await REC.ctx.resume()}catch(e){}
+ REC.stream.getAudioTracks().forEach(t=>t.onended=()=>{if(REC.on){recStop();toast(T('انقطع المايكروفون — انحفظ اللي تسجّل','Microphone stopped — what was recorded is saved'))}});
  REC.src=REC.ctx.createMediaStreamSource(REC.stream);REC.node=REC.ctx.createScriptProcessor(4096,1,1);REC.chunks=[];REC.rate=REC.ctx.sampleRate;
  REC.node.onaudioprocess=e=>{if(!REC.on)return;const d=e.inputBuffer.getChannelData(0);REC.chunks.push(new Float32Array(d));let s=0;for(let i=0;i<d.length;i+=16)s+=d[i]*d[i];REC.lvl=Math.min(1,Math.sqrt(s/(d.length/16))*6)};
  REC.src.connect(REC.node);REC.node.connect(REC.ctx.destination);
@@ -673,9 +680,11 @@ async function recStop(cancel){if(!REC.on)return;REC.on=false;clearInterval(REC.
  try{REC.src.disconnect();REC.node.disconnect()}catch(e){}try{REC.stream.getTracks().forEach(t=>t.stop())}catch(e){}try{await REC.ctx.close()}catch(e){}try{REC.wake&&REC.wake.release()}catch(e){}
  if(cancel){REC.chunks=[];render();return}
  const {blob,secs}=wav16(REC.chunks,REC.rate);REC.chunks=[];
- if(secs<1.5){toast(T('التسجيل قصير جدًا — حاول مرة ثانية','Recording too short — try again'));render();return}
+ if(secs<1.5){toast((Date.now()-REC.t0)>4000?T('ما وصلنا صوت من المايكروفون — تأكد من الإذن وحاول مرة ثانية','No sound reached us from the microphone — check the permission and try again'):T('التسجيل قصير جدًا — حاول مرة ثانية','Recording too short — try again'));render();return}
  let c;const lab=REC.label||'';
- if(recTarget&&getCase(recTarget)){c=getCase(recTarget);c.note=emptyNote();c.transcript='';c.status='recorded';c.err='';c.edited=false;if(lab)c.label=lab}
+ if(recTarget&&getCase(recTarget)){c=getCase(recTarget);c.err='';if(lab)c.label=lab;
+  /* only clear the note when a service will rewrite it — in demo mode keep what the dentist typed */
+  if(live()){c.note=emptyNote();c.transcript='';c.status='recorded';c.edited=false}else c.status=noteFilled(c.note)?(c.status==='reviewed'?'reviewed':'draft'):'recorded'}
  else{const k=today();const n=dayCases(k).reduce((m,x)=>Math.max(m,x.n),0)+1;
   c={id:'c'+Date.now().toString(36),day:k,n,label:lab,status:'recorded',created:Date.now(),note:emptyNote(),transcript:'',lang:'',demo:false};S.cases.push(c)}
  c.dur=secs;c.recAt=Date.now();recTarget=null;
@@ -691,8 +700,9 @@ const playing=id=>PB&&PB.id===id&&!PB.a.paused;
 
 /* ---------- toast / sheets ---------- */
 let tt;function toast(m){const o=document.querySelector('.toast');o&&o.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.appendChild(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),2800)}
-function sheet(html,mid){closeSheet();const d=document.createElement('div');d.className='dim'+(mid?' mid':'');d.id='dim';d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;d.addEventListener('click',e=>{if(e.target===d)closeSheet()});document.body.appendChild(d);setTimeout(()=>{const f=d.querySelector('input,button');f&&f.focus()},60);return d}
-function closeSheet(){const d=document.getElementById('dim');d&&d.remove()}
+function sheet(html,mid){const o=document.getElementById('dim');o&&o.remove();const d=document.createElement('div');d.className='dim'+(mid?' mid':'');d.id='dim';d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;d.addEventListener('click',e=>{if(e.target===d)closeSheet()});document.body.appendChild(d);setTimeout(()=>{const f=d.querySelector('input,button');f&&f.focus()},60);return d}
+let softPend=false;
+function closeSheet(){const d=document.getElementById('dim');d&&d.remove();if(d&&softPend){softPend=false;setTimeout(softRender,0)}}
 
 /* ---------- splash ---------- */
 function splash(){const d=document.createElement('div');d.className='splash';d.id='splash';
@@ -708,7 +718,7 @@ function afterSplash(){render();if(!FKG.acct()&&!FKG.isGuest())FKG.show()}
 
 /* ---------- routing ---------- */
 function go(r,id){if(REC.on&&r!=='record'){toast(T('أوقف التسجيل أول','Stop the recording first'));return}if(PB&&r!=='case'){PB.a.pause()}route=r;if(id!==undefined)curId=id;render()}
-function softRender(){if(splashOn||document.getElementById('dim'))return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){if(route==='case'){refreshCaseHead();return}return}render()}
+function softRender(){if(splashOn)return;if(document.getElementById('dim')){softPend=true;return}const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){if(route==='case'){refreshCaseHead();return}return}render()}
 function render(){applyPrefs();
  if(!S.seen.notice){app.innerHTML=notice();return}
  if(!S.seen.about){app.innerHTML=about();return}
@@ -737,7 +747,7 @@ function nameCard(){if(document.getElementById('dim'))return;sheet(`${LOGO()}<h3
 /* ---------- home ---------- */
 function svcPill(){return SVC.state==='live'?`<span class="pill live"><i></i>${T('مباشر','Live')}</span>`:SVC.state==='checking'?`<span class="pill"><i></i>${T('نتحقق…','Checking…')}</span>`:`<span class="pill demo"><i></i>${T('وضع تجريبي','Demo mode')}</span>`}
 function home(){const list=dayCases();const nextN=list.reduce((m,x)=>Math.max(m,x.n),0)+1;const rev=list.filter(c=>c.status==='reviewed').length;
- const tiles=list.slice(-4).reverse().map(c=>`<button class="tile cs" data-case="${c.id}" style="--h:var(--acc)">${ic('text')}<b dir="ltr">Case ${c.n}</b><small class="st">${T(STAT[c.status][0],STAT[c.status][1])}</small></button>`).join('');
+ const tiles=list.slice(-4).reverse().map(c=>`<button class="tile cs" data-case="${c.id}" style="--h:var(--acc)">${ic('text')}<b dir="ltr">Case ${c.n}</b><small class="st">${stL(c)}</small></button>`).join('');
  return `<section class="scr home">
  <div class="band top">${LOGO()}<div class="tt">${WM}<small>${S.name?T('هلا د. ','Hi Dr. ')+es(S.name):T('سجّل الحالة بصوتك… والتقرير جاهز','Dictate the case… the note is ready')}</small></div></div>
  <div class="band" style="--h:#0B8F84"><div class="bh"><span class="bd">${ic('mic')}</span>${T('حالة جديدة','New case')}${svcPill()}</div>
@@ -814,13 +824,13 @@ let SEL=new Set(),SELDAY=null;const PDFS=new Map();
 function exporter(){const k=viewDay||today();const list=dayCases(k);if(SELDAY!==k){SEL=new Set(list.map(c=>c.id));SELDAY=k}
  const days=allDays(),di=days.indexOf(k);
  const rows=list.map(c=>`<div class="xr"><button class="ck${SEL.has(c.id)?' on':''}" data-sel="${c.id}" aria-label="${T('تحديد','Select')} Case ${c.n}"><span>${ic('check')}</span></button>
-  <button class="mt" data-case="${c.id}" style="text-align:start"><b>Case ${c.n}</b><small>${c.label?es(c.label)+' · ':''}${T(STAT[c.status][0],STAT[c.status][1])}${c.demo?' · '+T('تجريبي','Demo'):''}${c.status!=='reviewed'?' · '+T('لم تُراجع','not reviewed'):''}</small></button>
+  <button class="mt" data-case="${c.id}" style="text-align:start"><b>Case ${c.n}</b><small>${c.label?es(c.label)+' · ':''}${stL(c)}${c.demo?' · '+T('تجريبي','Demo'):''}${c.status!=='reviewed'?' · '+T('لم تُراجع','not reviewed'):''}</small></button>
   <button class="ib" data-pshare="${c.id}" aria-label="${T('مشاركة','Share')}">${ic('share')}</button><button class="ib" data-pdown="${c.id}" aria-label="${T('تنزيل','Download')}">${ic('down')}</button></div>`).join('');
  return `<section class="scr"><div class="hdr"><h1>${T('التصدير','Export')}</h1></div>
  <div class="daynav"><button class="iconbtn" data-xday="-1" ${di>0?'':'disabled'}>${ic(S.set.ui==='en'?'next':'prev')}</button><span>${fmtDay(k)} · ${list.length}</span><button class="iconbtn" data-xday="1" ${di<days.length-1?'':'disabled'}>${ic(S.set.ui==='en'?'prev':'next')}</button></div>
  <div class="panel card xpv">${list.length?`<p class="note">${T('PDF مستقل لكل حالة، أو كل الحالات المحددة في PDF واحد (كل حالة تبدأ بصفحة جديدة). بالإنجليزي، والمشاركة من تلفونك — ما نرسل إيميل بروحنا أبد.','A separate PDF per case, or all selected cases in one PDF (each case starts on a new page). English only; shared from your phone — we never send email by ourselves.')}</p>
   <div class="xl">${rows}</div>
-  <div class="xbtns"><button class="btn ghost" data-act="selAll">${SEL.size===list.length?T('إلغاء التحديد','Clear selection'):T('حدد الكل','Select all')}</button><button class="btn ghost" data-act="shareSel" ${SEL.size?'':'disabled'}>${ic('share')}${T('ملفات منفصلة','Separate files')}</button><button class="btn ghost" data-act="delSel" style="color:var(--red)" ${SEL.size?'':'disabled'}>${ic('trash')}${T(`احذف (${SEL.size})`,`Delete (${SEL.size})`)}</button><button class="btn yel" data-act="shareOne" style="grid-column:1/-1;order:-1" ${SEL.size?'':'disabled'}>${ic('pdf')}${T(`PDF واحد — ${SEL.size} حالات بالترتيب`,`One PDF — ${SEL.size} cases in order`)}</button></div>`
+  <div class="xbtns"><button class="btn ghost" data-act="selAll">${SEL.size===list.length?T('إلغاء التحديد','Clear selection'):T('حدد الكل','Select all')}</button><button class="btn ghost" data-act="shareSel" ${SEL.size?'':'disabled'}>${ic('share')}${T('ملفات منفصلة','Separate files')}</button><button class="btn ghost" data-act="delSel" style="color:var(--red)" ${SEL.size?'':'disabled'}>${ic('trash')}${T(`احذف (${SEL.size})`,`Delete (${SEL.size})`)}</button><button class="btn yel" data-act="shareOne" style="grid-column:1/-1;order:-1" ${SEL.size?'':'disabled'}>${ic('pdf')}${T(`PDF واحد — ${nC(SEL.size)} بالترتيب`,`One PDF — ${nC(SEL.size)} in order`)}</button></div>`
  :`<div class="drop" style="background:var(--soft-g);border-color:color-mix(in srgb,var(--acc) 45%,transparent)">${ic('pdf')}<b>${T('ما في حالات بهاليوم','No cases on this day')}</b><button class="btn" data-go="record" style="max-width:260px">${ic('mic')}${T('سجّل حالة','Record a case')}</button></div>`}</div></section>`}
 
 /* ---------- PDF (built here, English only, Helvetica) ---------- */
@@ -893,12 +903,23 @@ function pdfFileAll(cs){const days=[...new Set(cs.map(c=>c.day))];const nm=`Dent
 const pdfName=c=>`DentScribe_${c.day}_Case-${c.n}.pdf`;
 function pdfFile(c){const b=buildPdf(c);return new File([b],pdfName(c),{type:'application/pdf'})}
 function download(f){const u=URL.createObjectURL(f);const a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+let SHQ=null;/* files waiting for a fresh tap when the share sheet was blocked */
+const canShareF=files=>{try{return !!(navigator.canShare&&navigator.share&&navigator.canShare({files}))}catch(e){return false}};
 async function shareFiles(files){
- if(navigator.canShare&&navigator.share){try{if(navigator.canShare({files})){await navigator.share({files,title:'DentScribe'});return}}catch(e){if(e&&e.name==='AbortError')return}}
- files.forEach((f,i)=>setTimeout(()=>download(f),i*400));toast(T('المشاركة مو مدعومة هني — نزّلنا الملفات بدالها','Sharing isn’t supported here — files downloaded instead'))}
-async function exportCombined(ids){const cs=ids.map(getCase).filter(Boolean).sort((a,b)=>a.day===b.day?a.n-b.n:(a.day<b.day?-1:1));if(!cs.length)return;for(const c of cs)if((c.xr||[]).some(x=>!IMGBIN.has(x.id)))await loadImgs(c);const f=pdfFileAll(cs);cs.forEach(c=>c.pdfAt=Date.now());save();shareFiles([f])}
-async function exportCases(ids,mode){const cs0=ids.map(getCase).filter(Boolean);if(cs0.some(c=>(c.xr||[]).some(x=>!IMGBIN.has(x.id)))){for(const c of cs0)await loadImgs(c)}const fs=ids.map(getCase).filter(Boolean).map(c=>{const f=pdfFile(c);c.pdfAt=Date.now();return f});save();if(!fs.length)return;
- if(mode==='down'){fs.forEach((f,i)=>setTimeout(()=>download(f),i*400));return}shareFiles(fs)}
+ if(canShareF(files)){try{await navigator.share({files,title:'DentScribe'});toast(T('انشارك الملف','File shared'));return}catch(e){if(e&&e.name==='AbortError')return;
+  /* blocked (e.g. the tap expired while the PDF was being built) → ask for one more tap instead of claiming it worked */
+  SHQ=files;sheet(`<h3>${T('الملف جاهز','The file is ready')}</h3><p class="note" dir="ltr" style="text-align:start">${files.map(f=>es(f.name)).join('<br>')}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-act="shqDown">${ic('down')}${T('تنزيل','Download')}</button><button class="btn" data-act="shqShare">${ic('share')}${T('مشاركة','Share')}</button></div>`,true);return}}
+ files.forEach((f,i)=>setTimeout(()=>download(f),i*400));toast(T('المشاركة مو مدعومة بهالمتصفح — بدأ التنزيل، شيّك على مجلد التنزيلات','Sharing isn’t supported in this browser — download started, check your downloads'))}
+/* the PDF uses Helvetica (Latin only): Arabic letters would print as “?” — warn before exporting */
+const arIn=c=>hasAr(c.label)||SEC.some(s=>hasAr((c.note||{})[s[0]]))||(c.xr||[]).some(x=>x.ok&&hasAr(x.obs));
+let XPQ=null;
+function arGuard(cs,run){const bad=cs.filter(arIn);if(!bad.length&&!hasAr(S.set.dentist)&&!hasAr(S.set.clinic))return run();XPQ=run;
+ sheet(`<h3>${T('في كلام عربي','There is Arabic text')}</h3><p class="note">${T('الـ PDF ما يطبع الحروف العربية — بتطلع «?». عدّلها للإنجليزي أول:','The PDF can’t print Arabic letters — they come out as “?”. Change them to English first:')}</p><p class="note" dir="ltr" style="text-align:start">${bad.map(c=>'Case '+c.n).join(', ')}${hasAr(S.set.dentist)||hasAr(S.set.clinic)?(bad.length?' · ':'')+T('اسم الطبيب/العيادة (الإعدادات)','Dentist/clinic name (Settings)'):''}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-act="close">${T('إلغاء','Cancel')}</button><button class="btn" data-act="xpAny">${T('صدّر كذا','Export anyway')}</button></div>`,true)}
+async function exportCombined0(ids){const cs=ids.map(getCase).filter(Boolean).sort((a,b)=>a.day===b.day?a.n-b.n:(a.day<b.day?-1:1));if(!cs.length)return;for(const c of cs)if((c.xr||[]).some(x=>!IMGBIN.has(x.id)))await loadImgs(c);const f=pdfFileAll(cs);cs.forEach(c=>c.pdfAt=Date.now());save();shareFiles([f])}
+async function exportCases0(ids,mode){const cs0=ids.map(getCase).filter(Boolean);if(cs0.some(c=>(c.xr||[]).some(x=>!IMGBIN.has(x.id)))){for(const c of cs0)await loadImgs(c)}const fs=ids.map(getCase).filter(Boolean).map(c=>{const f=pdfFile(c);c.pdfAt=Date.now();return f});save();if(!fs.length)return;
+ if(mode==='down'&&!(isIOS()&&canShareF(fs))){fs.forEach((f,i)=>setTimeout(()=>download(f),i*400));toast(T('بدأ التنزيل — شيّك على مجلد التنزيلات','Download started — check your downloads'));return}shareFiles(fs)}
+function exportCombined(ids){const cs=ids.map(getCase).filter(Boolean);arGuard(cs,()=>exportCombined0(ids))}
+function exportCases(ids,mode){const cs=ids.map(getCase).filter(Boolean);arGuard(cs,()=>exportCases0(ids,mode))}
 
 /* ---------- settings ---------- */
 function settings(){const tab=(k,l)=>`<button class="${setTab===k?'on':''}" data-tab="${k}">${l}</button>`;let body='';
@@ -948,6 +969,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-go]
  if(ds.ui){S.set.ui=ds.ui;save();render();return}
  const a=ds.act;if(!a)return;const c=getCase(curId);
  if(a==='close'){closeSheet();return}
+ if(a==='xpAny'){const r=XPQ;XPQ=null;closeSheet();r&&r();return}
+ if(a==='shqShare'||a==='shqDown'){const fs=SHQ;SHQ=null;closeSheet();if(!fs)return;if(a==='shqShare'){shareFiles(fs);return}fs.forEach((f,i)=>setTimeout(()=>download(f),i*400));toast(T('بدأ التنزيل — شيّك على مجلد التنزيلات','Download started — check your downloads'));return}
  if(a==='seenNotice'){S.seen.notice=true;save();render();return}
  if(a==='seenAbout'){S.seen.about=true;save();render();return}
  if(a==='obBack'){S.seen.notice=false;save();render();return}
@@ -961,13 +984,13 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-go]
  if(a==='play'&&c){playAudio(c.id);return}
  if(a==='gen'&&c){if(noteFilled(c.note)&&c.edited){sheet(`<h3>${T('نعيد توليد الملاحظة؟','Regenerate the note?')}</h3><p class="note">${T('تعديلاتك على هالحالة بتنمسح وتنكتب ملاحظة جديدة من التسجيل.','Your edits to this case will be replaced by a new note from the recording.')}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-act="close">${T('إلغاء','Cancel')}</button><button class="btn" data-act="genDo">${T('أعد التوليد','Regenerate')}</button></div>`,true);return}processCase(c.id);return}
  if(a==='genDo'&&c){closeSheet();c.edited=false;processCase(c.id);return}
- if(a==='rerec'&&c){sheet(`<h3>${T('تعيد تسجيل الحالة؟','Re-record this case?')}</h3><p class="note">${T('التسجيل الجديد بيحل محل القديم، والملاحظة بتنكتب من جديد.','The new recording replaces the old one and the note will be rewritten.')}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-act="close">${T('إلغاء','Cancel')}</button><button class="btn" data-act="rerecDo">${T('سجّل من جديد','Record again')}</button></div>`,true);return}
+ if(a==='rerec'&&c){sheet(`<h3>${T('تعيد تسجيل الحالة؟','Re-record this case?')}</h3><p class="note">${live()?T('التسجيل الجديد بيحل محل القديم، والملاحظة بتنكتب من جديد.','The new recording replaces the old one and the note will be rewritten.'):T('التسجيل الجديد بيحل محل القديم. الملاحظة اللي كتبتها تبقى كما هي (الوضع التجريبي).','The new recording replaces the old one. The note you typed stays as it is (demo mode).')}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-act="close">${T('إلغاء','Cancel')}</button><button class="btn" data-act="rerecDo">${T('سجّل من جديد','Record again')}</button></div>`,true);return}
  if(a==='rerecDo'&&c){closeSheet();recTarget=c.id;if(PB)PB.a.pause();route='record';render();return}
  if(a==='transcript'&&c){sheet(`<h3>${T('النص المسموع','Transcript')}</h3><div class="note" dir="auto" style="max-height:50vh;overflow:auto;white-space:pre-wrap;color:var(--ink)">${es(c.transcript)}</div><button class="btn ghost" data-act="close">${T('إغلاق','Close')}</button>`);return}
  if(a==='dropAudio'&&c){audioDel(c.id).then(()=>{c.hasAudio=false;save();render();toast(T('انحذف التسجيل','Recording deleted'))});return}
  if(a==='delCase'&&c){delCaseSheet(c);return}
- if(a==='delSel'){const n=SEL.size;if(!n)return;sheet(`<h3>${T(`حذف ${n} حالات؟`,`Delete ${n} cases?`)}</h3><p class="note">${T('الحالات المحددة بتنحذف نهائيًا من هذا الجهاز، مع التسجيلات والأشعة. صدّر الـ PDF قبل إذا تحتاجه.','The selected cases will be permanently deleted from this device, with their recordings and X-rays. Export the PDF first if you need it.')}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-act="close">${T('إلغاء','Cancel')}</button><button class="btn" style="background:var(--red);color:#fff" data-act="delSelDo">${T('احذف','Delete')}</button></div>`,true);return}
- if(a==='delSelDo'){const ids=[...SEL];ids.forEach(id=>{audioDel(id);((getCase(id)||{}).xr||[]).forEach(x=>imgDel(x.id))});S.cases=S.cases.filter(x=>!SEL.has(x.id));SEL=new Set();SELDAY=null;save();closeSheet();render();toast(T(`انحذفت ${ids.length} حالات`,`${ids.length} cases deleted`));return}
+ if(a==='delSel'){const n=SEL.size;if(!n)return;sheet(`<h3>${T(`حذف ${nC(n)}؟`,`Delete ${nC(n)}?`)}</h3><p class="note">${T('الحالات المحددة بتنحذف نهائيًا من هذا الجهاز، مع التسجيلات والأشعة. صدّر الـ PDF قبل إذا تحتاجه.','The selected cases will be permanently deleted from this device, with their recordings and X-rays. Export the PDF first if you need it.')}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-act="close">${T('إلغاء','Cancel')}</button><button class="btn" style="background:var(--red);color:#fff" data-act="delSelDo">${T('احذف','Delete')}</button></div>`,true);return}
+ if(a==='delSelDo'){const ids=[...SEL];ids.forEach(id=>{audioDel(id);((getCase(id)||{}).xr||[]).forEach(x=>imgDel(x.id))});S.cases=S.cases.filter(x=>!SEL.has(x.id));SEL=new Set();SELDAY=null;save();closeSheet();render();toast(T(`انحذفت ${nC(ids.length)}`,`${nC(ids.length)} deleted`));return}
  if(a==='delDo'){const id=ds.id;audioDel(id);((getCase(id)||{}).xr||[]).forEach(x=>imgDel(x.id));S.cases=S.cases.filter(x=>x.id!==id);save();closeSheet();route='cases';render();toast(T('انحذفت الحالة','Case deleted'));return}
  if(a==='xAnalyse'&&c){const x=(c.xr||[]).find(y=>y.id===ds.x);if(x&&x.obs.trim()&&x.edited){sheet(`<h3>${T('نعيد التحليل؟','Re-analyse?')}</h3><p class="note">${T('بتوصلك مسودة جديدة، وبنسألك قبل ما نستبدل تعديلك.','You will get a new draft, and we will ask before replacing your edits.')}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-act="close">${T('إلغاء','Cancel')}</button><button class="btn" data-act="xGo" data-x="${ds.x}">${T('حلّل','Analyse')}</button></div>`,true);return}analyzeXray(c.id,ds.x);return}
  if(a==='xGo'&&c){closeSheet();analyzeXray(c.id,ds.x);return}
@@ -1027,7 +1050,7 @@ function draw(){if(!st.open)return;const d=box();d.setAttribute('dir',ar()?'rtl'
   <button class="fkg-btn" type="button" data-fkg="up"${st.busy?' disabled':''}>${GT('إنشاء حساب جديد','Create account')}</button>
   <div class="fkg-links"><button type="button" data-fkg="reset">${GT('نسيت كلمة المرور؟','Forgot password?')}</button><button type="button" data-fkg="back">${GT('رجوع','Back')}</button></div></form>`}
  else{body=`<div class="fkg-opts"><button class="fkg-btn pri" data-fkg="email">${MAIL}${GT('الدخول بالبريد الإلكتروني','Sign in with email')}</button><button class="fkg-btn" data-fkg="guest">${USR}${GT('الدخول كضيف','Continue as guest')}</button></div>`}
- d.innerHTML=`<img class="fkg-bg" src="${FKC.bg}" alt=""><div class="fkg-in">${FKC.langs===false?'':`<button class="fkg-lang" data-fkg="lang">${ar()?'English':'العربية'}</button>`}<div class="fkg-logo${st.step==='email'?' sm':''}" style="background:${FKC.tile}">${FKC.icon()}</div>${body}</div>${FKM}`}
+ d.innerHTML=`${FKC.bg?`<img class="fkg-bg" src="${FKC.bg}" alt="">`:''}<div class="fkg-in">${FKC.langs===false?'':`<button class="fkg-lang" data-fkg="lang">${ar()?'English':'العربية'}</button>`}<div class="fkg-logo${st.step==='email'?' sm':''}" style="background:${FKC.tile}">${FKC.icon()}</div>${body}</div>${FKM}`}
 function show(step){st={step:step||'choose',email:'',err:'',busy:false,open:true};document.documentElement.classList.add('fkg-on');const d=box();d.classList.remove('out');draw();if(step==='email')setTimeout(()=>{const i=document.getElementById('fkgmail');i&&i.focus()},60)}
 function hide(){st.open=false;document.documentElement.classList.remove('fkg-on');const d=document.getElementById('fkg');if(d){d.classList.add('out');setTimeout(()=>{if(!st.open)d.remove()},380)}try{FKC.done&&FKC.done()}catch(e){}}
 async function auth(kind,email,pass){const ep=kind==='up'?'accounts:signUp':kind==='reset'?'accounts:sendOobCode':'accounts:signInWithPassword';
