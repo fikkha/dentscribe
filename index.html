@@ -828,7 +828,7 @@ function exporter(){const k=viewDay||today();const list=dayCases(k);if(SELDAY!==
   <button class="ib" data-pshare="${c.id}" aria-label="${T('مشاركة','Share')}">${ic('share')}</button><button class="ib" data-pdown="${c.id}" aria-label="${T('تنزيل','Download')}">${ic('down')}</button></div>`).join('');
  return `<section class="scr"><div class="hdr"><h1>${T('التصدير','Export')}</h1></div>
  <div class="daynav"><button class="iconbtn" data-xday="-1" ${di>0?'':'disabled'}>${ic(S.set.ui==='en'?'next':'prev')}</button><span>${fmtDay(k)} · ${list.length}</span><button class="iconbtn" data-xday="1" ${di<days.length-1?'':'disabled'}>${ic(S.set.ui==='en'?'prev':'next')}</button></div>
- <div class="panel card xpv">${list.length?`<p class="note">${T('PDF مستقل لكل حالة، أو كل الحالات المحددة في PDF واحد (كل حالة تبدأ بصفحة جديدة). بالإنجليزي، والمشاركة من تلفونك — ما نرسل إيميل بروحنا أبد.','A separate PDF per case, or all selected cases in one PDF (each case starts on a new page). English only; shared from your phone — we never send email by ourselves.')}</p>
+ <div class="panel card xpv">${list.length?`<p class="note">${T('PDF مستقل لكل حالة، أو كل الحالات المحددة في PDF واحد (الحالات ورا بعض، بدون صفحة لكل حالة). بالإنجليزي، والمشاركة من تلفونك — ما نرسل إيميل بروحنا أبد.','A separate PDF per case, or all selected cases in one PDF (cases follow each other, no page per case). English only; shared from your phone — we never send email by ourselves.')}</p>
   <div class="xl">${rows}</div>
   <div class="xbtns"><button class="btn ghost" data-act="selAll">${SEL.size===list.length?T('إلغاء التحديد','Clear selection'):T('حدد الكل','Select all')}</button><button class="btn ghost" data-act="shareSel" ${SEL.size?'':'disabled'}>${ic('share')}${T('ملفات منفصلة','Separate files')}</button><button class="btn ghost" data-act="delSel" style="color:var(--red)" ${SEL.size?'':'disabled'}>${ic('trash')}${T(`احذف (${SEL.size})`,`Delete (${SEL.size})`)}</button><button class="btn yel" data-act="shareOne" style="grid-column:1/-1;order:-1" ${SEL.size?'':'disabled'}>${ic('pdf')}${T(`PDF واحد — ${nC(SEL.size)} بالترتيب`,`One PDF — ${nC(SEL.size)} in order`)}</button></div>`
  :`<div class="drop" style="background:var(--soft-g);border-color:color-mix(in srgb,var(--acc) 45%,transparent)">${ic('pdf')}<b>${T('ما في حالات بهاليوم','No cases on this day')}</b><button class="btn" data-go="record" style="max-width:260px">${ic('mic')}${T('سجّل حالة','Record a case')}</button></div>`}</div></section>`}
@@ -858,29 +858,37 @@ function pdfIcon(x,y,s){/* DentScribe icon at (x,y) bottom-left, size s; drawn i
  o+=`10 w 382 150 m 382 174 l 382 182 386 186 394 186 c 418 186 l S\n`;
  o+=`${rgb('#14D8C4')} RG 16 w 302 214 m 394 214 l 302 244 m 394 244 l 302 274 m 376 274 l S\nQ\n`;return o}
 const PW=595.28,PH=841.89;
-function casePages(c,ims){
+function casePages(cs,ims){if(!Array.isArray(cs))cs=[cs];const multi=cs.length>1;let c=cs[0];
  const W=PW,H=PH,M=48,CW=W-2*M;const pages=[];let ops='',y=0;
  const txt=(x,yy,s,b,sz,col)=>{ops+=`BT ${rgb(col||'#0B1638')} rg /${b?'F2':'F1'} ${sz} Tf ${x.toFixed(2)} ${yy.toFixed(2)} Td (${pesc(s)}) Tj ET\n`};
  /* any text: Latin → Helvetica; with Arabic → image (right-aligned to rx when the line is right-to-left) */
  const txtA=(x,yy,s,b,sz,col,rx)=>{s=String(s);if(!hasAr(s))return txt(x,yy,winStr(s),b,sz,col);const r=arImg(s,b,sz,col||'#0B1638');const nm='Im'+(ims.length+1);ims.push({nm,bin:r.bin,w:r.pw,h:r.ph});const x0=rx!=null&&r.rtl?rx-r.w:x;ops+=`q ${r.w} 0 0 ${r.h} ${x0.toFixed(2)} ${(yy-sz*0.45).toFixed(2)} cm /${nm} Do Q\n`};
- const date=(()=>{const [yy,mm,dd]=c.day.split('-').map(Number);return new Date(yy,mm-1,dd).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})})();
+ const dOf=c=>(()=>{const [yy,mm,dd]=c.day.split('-').map(Number);return new Date(yy,mm-1,dd).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})})();let date=dOf(c);const days=[...new Set(cs.map(x=>x.day))];const dr=days.length>1?dOf(cs[0])+' - '+dOf(cs[cs.length-1]):date;
  const header=first=>{ops='';
   if(first){ops+=`${rgb('#01113D')} rg 0 ${H-92} ${W} 92 re f\n`;ops+=pdfIcon(M,H-78,64);
    txt(M+78,H-58,'Dent',true,26,'#FFFFFF');txt(M+78+tw('Dent',true,26),H-58,'Scribe',true,26,'#F3A701');
    txt(M+78,H-76,'Clinical Note',false,10.5,'#BFD0EE');
-   const r1=winStr('Case '+c.n),r2=winStr(date);txt(W-M-tw(r1,true,18),H-52,r1,true,18,'#FFFFFF');txt(W-M-tw(r2,false,10.5),H-70,r2,false,10.5,'#BFD0EE');
+   const r1=winStr(multi?cs.length+' Cases':'Case '+c.n),r2=winStr(dr);txt(W-M-tw(r1,true,18),H-52,r1,true,18,'#FFFFFF');txt(W-M-tw(r2,false,10.5),H-70,r2,false,10.5,'#BFD0EE');
    ops+=`${rgb('#14D8C4')} rg 0 ${H-96} ${W} 4 re f\n`;y=H-124;
-   const meta=[];if(c.label)meta.push(['Label / ID',c.label]);meta.push(['Date',date]);meta.push(['Case',String(c.n)]);if(S.set.dentist)meta.push(['Dentist',S.set.dentist]);if(S.set.clinic)meta.push(['Clinic',S.set.clinic]);
+   const meta=[];if(!multi&&c.label)meta.push(['Label / ID',c.label]);meta.push(['Date',dr]);meta.push(multi?['Cases',cs.map(x=>x.n).join(', ')]:['Case',String(c.n)]);if(S.set.dentist)meta.push(['Dentist',S.set.dentist]);if(S.set.clinic)meta.push(['Clinic',S.set.clinic]);
    let x=M;meta.forEach(([a,b])=>{const v=String(b);const w=Math.max(tw(a,true,8.5),twA(v,false,10.5))+22;if(x+w>W-M){x=M;y-=30}txt(x,y,a.toUpperCase(),true,8,'#57627C');txtA(x,y-13,v,false,10.5);x+=w});y-=34;
-   if(c.demo){ops+=`${rgb('#FFF3DA')} rg ${M} ${y-6} ${CW} 22 re f\n`;txt(M+8,y+1,'DEMO - fictional case, not a real patient.',true,10,'#6E4A00');y-=30}}
+   if(!multi&&c.demo){ops+=`${rgb('#FFF3DA')} rg ${M} ${y-6} ${CW} 22 re f\n`;txt(M+8,y+1,'DEMO - fictional case, not a real patient.',true,10,'#6E4A00');y-=30}}
   else{ops+=`${rgb('#01113D')} rg 0 ${H-40} ${W} 40 re f\n`;ops+=pdfIcon(M,H-33,26);txt(M+34,H-25,'Dent',true,13,'#FFFFFF');txt(M+34+tw('Dent',true,13),H-25,'Scribe',true,13,'#F3A701');
-   const r=winStr(`Case ${c.n}  |  ${date}`);txt(W-M-tw(r,false,10),H-25,r,false,10,'#BFD0EE');y=H-68}};
+   const r=winStr(multi?dr:`Case ${c.n}  |  ${date}`);txt(W-M-tw(r,false,10),H-25,r,false,10,'#BFD0EE');y=H-68}};
  const newPage=()=>{pages.push(ops);header(false)};
  header(true);
- SEC.forEach((s,i)=>{const head=`${i+1}. ${s[1]}`;const body=((c.note&&c.note[s[0]])||'').trim();const lines=body?wrapA(body,false,10.5,CW-12):['-'];
-  if(y-34<60)newPage();
-  ops+=`${rgb('#EEF2F8')} rg ${M} ${y-7} ${CW} 21 re f\n${rgb('#0B8F84')} rg ${M} ${y-7} 3 21 re f\n`;txt(M+10,y,winStr(head),true,11,"#01113D");y-=24;
-  lines.forEach(l=>{if(y<60){newPage()}txtA(M+8,y,l,false,10.5,body?'#0B1638':'#9AA4B8',W-M-4);y-=15});
+ cs.forEach((cc,ci)=>{c=cc;date=dOf(c);
+ if(multi){if(y<190)newPage();else if(ci)y-=6;const t=winStr('Case '+c.n+'  |  '+date+(c.demo?'  |  DEMO - fictional':''));txt(M,y,t,true,12,'#01113D');if(c.label)txtA(M+tw(t,true,12)+12,y,c.label,false,10,'#57627C');ops+=`${rgb('#14D8C4')} rg ${M} ${(y-7).toFixed(2)} ${CW} 2 re f\n`;y-=24}
+ SEC.forEach((s,i)=>{const head=`${i+1}. ${s[1]}`;const body=((c.note&&c.note[s[0]])||'').trim();
+  /* clinic-system layout (approved KOC format): «   N. Heading:» blue underlined, text black on the same line, Arial 10 */
+  const FS=10,LH=14,IND=14,BLUE='#1F3FBF';const num=winStr(`${i+1}. `),hd=winStr(s[1]+':');const nw=tw(num,false,FS),hdw=tw(hd,false,FS);const hw=IND+nw+hdw+tw(' ',false,FS);
+  if(y-30<60)newPage();txt(M+IND,y,num,false,FS,'#000000');txt(M+IND+nw,y,hd,false,FS,BLUE);ops+=`${rgb(BLUE)} RG 0.6 w ${(M+IND+nw).toFixed(2)} ${(y-1.6).toFixed(2)} m ${(M+IND+nw+hdw).toFixed(2)} ${(y-1.6).toFixed(2)} l S\n`;
+  if(body){const paras=body.split(/\n+/).map(t=>t.trim()).filter(Boolean);let first=true;
+   paras.forEach(pa=>{if(hasAr(pa)){if(first){y-=LH;first=false}wrapA(pa,false,FS,CW).forEach(l=>{if(y<60)newPage();txtA(M,y,l,false,FS,'#000000',W-M);y-=LH});return}
+    const ws=pa.split(/\s+/);let line='',x0=first?M+hw:M,lim=first?CW-hw:CW;
+    const flush=()=>{if(y<60)newPage();txt(x0,y,winStr(line),false,FS,'#000000');y-=LH;line='';x0=M;lim=CW};
+    ws.forEach(w=>{const t=line?line+' '+w:w;if(line&&tw(winStr(t),false,FS)>lim)flush(),line=w;else line=t});if(line)flush();first=false})}
+  else y-=LH;
   if(i===3)(c.xr||[]).forEach((x,k)=>{const bin=IMGBIN.get(x.id);const obs=x.ok?(x.obs||'').trim():'';if(!bin&&!obs)return;
    const iw=bin?150:0,ih=bin?Math.min(130,150*x.h/x.w):0,dw=bin?ih*x.w/x.h:0;const tx=M+8+(bin?dw+14:0),tw2=W-M-tx;
    const ol=obs?wrapA(obs,false,9.5,tw2):[];const hdr=obs?`Radiograph ${k+1} - AI-assisted radiographic review, accepted by the dentist`:`Radiograph ${k+1}`;
@@ -888,7 +896,7 @@ function casePages(c,ims){
    const top=y+4;if(bin){const nm='Im'+(ims.length+1);ims.push({nm,bin,w:x.w,h:x.h});ops+=`q ${dw.toFixed(2)} 0 0 ${ih.toFixed(2)} ${M+8} ${(top-ih).toFixed(2)} cm /${nm} Do Q\n${rgb('#DAE1EC')} RG 0.6 w ${M+8} ${(top-ih).toFixed(2)} ${dw.toFixed(2)} ${ih.toFixed(2)} re S\n`}
    let yy=top-9;hl.forEach(l=>{txt(tx,yy,l,true,8.5,'#0B8F84');yy-=11});yy-=2;ol.forEach(l=>{txtA(tx,yy,l,false,9.5,obs?'#0B1638':'#9AA4B8',W-M);yy-=13});
    y=Math.min(top-ih,yy)-12});
-  y-=10});
+  y-=1})});
  pages.push(ops);return pages}
 function assemblePdf(pages,ims,title,caseOf){const W=PW,H=PH,M=48;
  const n=pages.length;const footer=(i)=>{let f='';const t1=winStr('Draft generated with DentScribe. To be reviewed by the treating dentist before use.');const t2=caseOf?`${caseOf[i]}  |  Page ${i+1} of ${n}`:`Page ${i+1} of ${n}`;
@@ -905,7 +913,7 @@ function assemblePdf(pages,ims,title,caseOf){const W=PW,H=PH,M=48;
  out+=`trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R /Info ${info} 0 R >>\nstartxref\n${xr}\n%%EOF`;
  const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return new Blob([u],{type:'application/pdf'})}
 function buildPdf(c){const ims=[];return assemblePdf(casePages(c,ims),ims,'DentScribe Case '+c.n+' '+c.day)}
-function buildPdfAll(cs){const ims=[],pages=[],caseOf=[];cs.forEach(c=>{casePages(c,ims).forEach(p=>{pages.push(p);caseOf.push('Case '+c.n)})});return assemblePdf(pages,ims,'DentScribe '+cs.map(c=>'Case '+c.n).join(', '),caseOf)}
+function buildPdfAll(cs){const ims=[];const pages=casePages(cs,ims);return assemblePdf(pages,ims,'DentScribe '+cs.map(c=>'Case '+c.n).join(', '))}
 function pdfFileAll(cs){const days=[...new Set(cs.map(c=>c.day))];const nm=`DentScribe_${days.length===1?days[0]:days[0]+'_to_'+days[days.length-1]}_${cs.length}-cases.pdf`;return new File([buildPdfAll(cs)],nm,{type:'application/pdf'})}
 const pdfName=c=>`DentScribe_${c.day}_Case-${c.n}.pdf`;
 function pdfFile(c){const b=buildPdf(c);return new File([b],pdfName(c),{type:'application/pdf'})}
