@@ -239,6 +239,26 @@ select.in{appearance:none;-webkit-appearance:none;background-image:linear-gradie
 .sheet .logo{width:64px;align-self:center}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:600;background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;max-width:min(92vw,420px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:up .2s}
 :root.dark .toast{background:#fff;color:var(--navy)}
+/* global search */
+.top .srb{position:absolute;top:8px;inset-inline-end:8px;z-index:2;width:40px;height:40px;background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
+.dim.srch{align-items:flex-start;padding:calc(8px + env(safe-area-inset-top)) 8px 8px}
+.dim.srch .sheet{border-radius:20px;max-width:640px;max-height:calc(100dvh - 16px - env(safe-area-inset-top));padding:var(--s3);gap:var(--s2);animation:fd .2s}
+.srq{display:flex;align-items:center;gap:6px}
+.srq .in{min-height:44px;flex:1}
+.srq .iconbtn{width:44px;height:44px;box-shadow:none;background:var(--card2)}
+.srr{overflow:auto;min-height:0;display:flex;flex-direction:column;gap:2px;overscroll-behavior:contain}
+.srh{font-size:12px;font-weight:700;color:var(--muted);padding:6px 4px 2px;display:flex;justify-content:space-between;align-items:center}
+.srh button{font-size:12px;color:var(--blue-t);font-weight:600;min-height:28px;padding:0 4px}
+.sri{display:flex;align-items:center;gap:var(--s2);min-height:48px;padding:6px 8px;border-radius:12px;text-align:start;width:100%}
+.sri:hover,.sri:focus-visible{background:var(--card2)}
+.sri .bd{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--soft-g);color:var(--acc);flex:none}
+.sri .bd .ic{width:18px;height:18px}
+.sri .tx{display:flex;flex-direction:column;min-width:0;flex:1}
+.sri b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sri small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sri mark{background:var(--soft-y);color:inherit;border-radius:3px}
+.sre{padding:14px 6px;color:var(--muted);font-size:14px;text-align:center}
+.sec.srhit,.xri.srhit{outline:2px solid var(--acc);outline-offset:2px;border-radius:12px;transition:outline-color 1.2s}
 
 @media (max-height:700px){
  .band{padding:var(--s2) var(--s3)} .bh small{display:none} .top .tt small{display:none}
@@ -550,7 +570,8 @@ const P={
  text:'<path d="M17 6.1H3M21 12.1H3M15.1 18H3"/>',
  edit:'<path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
  scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1.5"/>',
- cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'
+ cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>'
 };
 const ic=(n,c)=>`<svg class="ic${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
 
@@ -749,7 +770,7 @@ function svcPill(){return SVC.state==='live'?`<span class="pill live"><i></i>${T
 function home(){const list=dayCases();const nextN=list.reduce((m,x)=>Math.max(m,x.n),0)+1;const rev=list.filter(c=>c.status==='reviewed').length;
  const tiles=list.slice(-4).reverse().map(c=>`<button class="tile cs" data-case="${c.id}" style="--h:var(--acc)">${ic('text')}<b dir="ltr">Case ${c.n}</b><small class="st">${stL(c)}</small></button>`).join('');
  return `<section class="scr home">
- <div class="band top">${LOGO()}<div class="tt">${WM}<small>${S.name?T('هلا د. ','Hi Dr. ')+es(S.name):T('سجّل الحالة بصوتك… والتقرير جاهز','Dictate the case… the note is ready')}</small></div></div>
+ <div class="band top">${srBtn()}${LOGO()}<div class="tt">${WM}<small>${S.name?T('هلا د. ','Hi Dr. ')+es(S.name):T('سجّل الحالة بصوتك… والتقرير جاهز','Dictate the case… the note is ready')}</small></div></div>
  <div class="band" style="--h:#0B8F84"><div class="bh"><span class="bd">${ic('mic')}</span>${T('حالة جديدة','New case')}${svcPill()}</div>
   <div class="recb"><div class="meta"><b dir="ltr" style="text-align:start">Case ${nextN}</b><small>${T('اضغط وسجّل قصة المريض — عربي أو إنجليزي','Tap and dictate the story — Arabic or English')}</small></div><button class="mic" data-go="record" aria-label="${T('ابدأ التسجيل','Start recording')}">${ic('mic')}</button></div></div>
  <div class="band" style="--h:#2B4BB0"><div class="bh"><span class="bd">${ic('cases')}</span>${T('حالات اليوم','Today’s cases')}<small>${list.length}</small><button class="all" data-go="cases">${T('الكل ›','All ›')}</button></div>
@@ -767,14 +788,14 @@ function cases(){const k=viewDay||today();const list=dayCases(k);const per=windo
  const days=allDays(),di=days.indexOf(k);
  const cards=items.slice(casePage*per,casePage*per+per).map(c=>c.add?`<button class="cc add" data-go="record">${ic('plus')}${T('حالة جديدة','New case')}</button>`:
   `<button class="cc" data-case="${c.id}"><div class="n">Case ${c.n}</div><div class="lb">${c.label?es(c.label):T('بدون معرّف','No label')} · ${fmtTime(c.created)}</div><div class="cp">${es((c.note&&(c.note.s2||c.note.s5))||'')}</div><div class="ft">${pill(c)}</div></button>`).join('');
- return `<section class="scr"><div class="hdr"><h1>${T('الحالات','Cases')}</h1><button class="iconbtn" data-go="record" aria-label="${T('حالة جديدة','New case')}">${ic('plus')}</button></div>
+ return `<section class="scr"><div class="hdr"><h1>${T('الحالات','Cases')}</h1>${srBtn()}<button class="iconbtn" data-go="record" aria-label="${T('حالة جديدة','New case')}">${ic('plus')}</button></div>
  <div class="daynav"><button class="iconbtn" data-day="-1" ${di>0?'':'disabled'} aria-label="${T('اليوم السابق','Previous day')}">${ic(S.set.ui==='en'?'next':'prev')}</button><span>${fmtDay(k)} · ${list.length}</span><button class="iconbtn" data-day="1" ${di<days.length-1?'':'disabled'} aria-label="${T('اليوم التالي','Next day')}">${ic(S.set.ui==='en'?'prev':'next')}</button></div>
  <div class="cgrid">${cards}</div>
  ${pages>1?`<div class="pager"><button class="iconbtn" data-cp="-1" ${casePage?'':'disabled'}>${ic(S.set.ui==='en'?'next':'prev')}</button><span>${casePage+1} / ${pages}</span><button class="iconbtn" data-cp="1" ${casePage<pages-1?'':'disabled'}>${ic(S.set.ui==='en'?'prev':'next')}</button></div>`:''}</section>`}
 
 /* ---------- record ---------- */
 function recorder(){const tgt=recTarget&&getCase(recTarget);const n=tgt?tgt.n:dayCases().reduce((m,x)=>Math.max(m,x.n),0)+1;
- return `<section class="scr${REC.on?' noTabs':''}"><div class="hdr">${REC.on?'':`<button class="iconbtn" data-act="recBack" aria-label="${T('رجوع','Back')}">${ic('back')}</button>`}<h1 dir="ltr" style="text-align:start">Case ${n}${tgt?' · '+T('إعادة تسجيل','Re-record'):''}</h1>${svcPill()}</div>
+ return `<section class="scr${REC.on?' noTabs':''}"><div class="hdr">${REC.on?'':`<button class="iconbtn" data-act="recBack" aria-label="${T('رجوع','Back')}">${ic('back')}</button>`}<h1 dir="ltr" style="text-align:start">Case ${n}${tgt?' · '+T('إعادة تسجيل','Re-record'):''}</h1>${svcPill()}${REC.on?'':srBtn()}</div>
  <div class="recs card">
   ${REC.on?`<div class="timer" id="timer">0:00</div><div class="lvl" aria-hidden="true">${'<i></i>'.repeat(9)}</div>`:`<input class="in" id="recLabel" maxlength="40" placeholder="${T('معرّف اختياري (رقم ملف مثلًا) — بدون اسم المريض','Optional label (e.g. file no.) — no patient name')}" value="${tgt?es(tgt.label||''):''}" dir="auto">`}
   <button class="bigrec${REC.on?' on':''}" data-act="${REC.on?'recStop':'recStart'}">${ic(REC.on?'stop':'mic')}<span>${REC.on?T('إيقاف التسجيل','Stop recording'):T('ابدأ التسجيل','Start recording')}</span></button>
@@ -783,7 +804,7 @@ function recorder(){const tgt=recTarget&&getCase(recTarget);const n=tgt?tgt.n:da
  </div></section>`}
 
 /* ---------- case review ---------- */
-function caseHead(c){return `<div class="hdr"><button class="iconbtn" data-act="caseBack" aria-label="${T('رجوع','Back')}">${ic('back')}</button><h1 dir="ltr" style="text-align:start">Case ${c.n}</h1><span id="chp" style="display:flex;gap:4px">${pill(c)}</span></div>`}
+function caseHead(c){return `<div class="hdr"><button class="iconbtn" data-act="caseBack" aria-label="${T('رجوع','Back')}">${ic('back')}</button><h1 dir="ltr" style="text-align:start">Case ${c.n}</h1><span id="chp" style="display:flex;gap:4px">${pill(c)}</span>${srBtn()}</div>`}
 function refreshCaseHead(){const c=getCase(curId);const h=$('#chp');if(c&&h)h.innerHTML=pill(c)}
 function caseBanner(c){
  if(c.status==='processing')return `<div class="banner busy"><span class="spin"></span><span>${T('نحوّل التسجيل لملاحظة… تقدر تسجّل الحالة الجاية بالحين.','Turning the recording into a note… you can record the next case meanwhile.')}</span></div>`;
@@ -826,9 +847,9 @@ function exporter(){const k=viewDay||today();const list=dayCases(k);if(SELDAY!==
  const rows=list.map(c=>`<div class="xr"><button class="ck${SEL.has(c.id)?' on':''}" data-sel="${c.id}" aria-label="${T('تحديد','Select')} Case ${c.n}"><span>${ic('check')}</span></button>
   <button class="mt" data-case="${c.id}" style="text-align:start"><b>Case ${c.n}</b><small>${c.label?es(c.label)+' · ':''}${stL(c)}${c.demo?' · '+T('تجريبي','Demo'):''}${c.status!=='reviewed'?' · '+T('لم تُراجع','not reviewed'):''}</small></button>
   <button class="ib" data-pshare="${c.id}" aria-label="${T('مشاركة','Share')}">${ic('share')}</button><button class="ib" data-pdown="${c.id}" aria-label="${T('تنزيل','Download')}">${ic('down')}</button></div>`).join('');
- return `<section class="scr"><div class="hdr"><h1>${T('التصدير','Export')}</h1></div>
+ return `<section class="scr"><div class="hdr"><h1>${T('التصدير','Export')}</h1>${srBtn()}</div>
  <div class="daynav"><button class="iconbtn" data-xday="-1" ${di>0?'':'disabled'}>${ic(S.set.ui==='en'?'next':'prev')}</button><span>${fmtDay(k)} · ${list.length}</span><button class="iconbtn" data-xday="1" ${di<days.length-1?'':'disabled'}>${ic(S.set.ui==='en'?'prev':'next')}</button></div>
- <div class="panel card xpv">${list.length?`<p class="note">${T('PDF مستقل لكل حالة، أو كل الحالات المحددة في PDF واحد (الحالات ورا بعض، بدون صفحة لكل حالة). بالإنجليزي، والمشاركة من تلفونك — ما نرسل إيميل بروحنا أبد.','A separate PDF per case, or all selected cases in one PDF (cases follow each other, no page per case). English only; shared from your phone — we never send email by ourselves.')}</p>
+ <div class="panel card xpv">${list.length?`<p class="note">${T('PDF مستقل لكل حالة، أو كل الحالات المحددة في PDF واحد (كل حالة تبدأ بصفحة جديدة). بالإنجليزي، والمشاركة من تلفونك — ما نرسل إيميل بروحنا أبد.','A separate PDF per case, or all selected cases in one PDF (each case starts on a new page). English only; shared from your phone — we never send email by ourselves.')}</p>
   <div class="xl">${rows}</div>
   <div class="xbtns"><button class="btn ghost" data-act="selAll">${SEL.size===list.length?T('إلغاء التحديد','Clear selection'):T('حدد الكل','Select all')}</button><button class="btn ghost" data-act="shareSel" ${SEL.size?'':'disabled'}>${ic('share')}${T('ملفات منفصلة','Separate files')}</button><button class="btn ghost" data-act="delSel" style="color:var(--red)" ${SEL.size?'':'disabled'}>${ic('trash')}${T(`احذف (${SEL.size})`,`Delete (${SEL.size})`)}</button><button class="btn yel" data-act="shareOne" style="grid-column:1/-1;order:-1" ${SEL.size?'':'disabled'}>${ic('pdf')}${T(`PDF واحد — ${nC(SEL.size)} بالترتيب`,`One PDF — ${nC(SEL.size)} in order`)}</button></div>`
  :`<div class="drop" style="background:var(--soft-g);border-color:color-mix(in srgb,var(--acc) 45%,transparent)">${ic('pdf')}<b>${T('ما في حالات بهاليوم','No cases on this day')}</b><button class="btn" data-go="record" style="max-width:260px">${ic('mic')}${T('سجّل حالة','Record a case')}</button></div>`}</div></section>`}
@@ -858,37 +879,29 @@ function pdfIcon(x,y,s){/* DentScribe icon at (x,y) bottom-left, size s; drawn i
  o+=`10 w 382 150 m 382 174 l 382 182 386 186 394 186 c 418 186 l S\n`;
  o+=`${rgb('#14D8C4')} RG 16 w 302 214 m 394 214 l 302 244 m 394 244 l 302 274 m 376 274 l S\nQ\n`;return o}
 const PW=595.28,PH=841.89;
-function casePages(cs,ims){if(!Array.isArray(cs))cs=[cs];const multi=cs.length>1;let c=cs[0];
+function casePages(c,ims){
  const W=PW,H=PH,M=48,CW=W-2*M;const pages=[];let ops='',y=0;
  const txt=(x,yy,s,b,sz,col)=>{ops+=`BT ${rgb(col||'#0B1638')} rg /${b?'F2':'F1'} ${sz} Tf ${x.toFixed(2)} ${yy.toFixed(2)} Td (${pesc(s)}) Tj ET\n`};
  /* any text: Latin → Helvetica; with Arabic → image (right-aligned to rx when the line is right-to-left) */
  const txtA=(x,yy,s,b,sz,col,rx)=>{s=String(s);if(!hasAr(s))return txt(x,yy,winStr(s),b,sz,col);const r=arImg(s,b,sz,col||'#0B1638');const nm='Im'+(ims.length+1);ims.push({nm,bin:r.bin,w:r.pw,h:r.ph});const x0=rx!=null&&r.rtl?rx-r.w:x;ops+=`q ${r.w} 0 0 ${r.h} ${x0.toFixed(2)} ${(yy-sz*0.45).toFixed(2)} cm /${nm} Do Q\n`};
- const dOf=c=>(()=>{const [yy,mm,dd]=c.day.split('-').map(Number);return new Date(yy,mm-1,dd).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})})();let date=dOf(c);const days=[...new Set(cs.map(x=>x.day))];const dr=days.length>1?dOf(cs[0])+' - '+dOf(cs[cs.length-1]):date;
+ const date=(()=>{const [yy,mm,dd]=c.day.split('-').map(Number);return new Date(yy,mm-1,dd).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})})();
  const header=first=>{ops='';
   if(first){ops+=`${rgb('#01113D')} rg 0 ${H-92} ${W} 92 re f\n`;ops+=pdfIcon(M,H-78,64);
    txt(M+78,H-58,'Dent',true,26,'#FFFFFF');txt(M+78+tw('Dent',true,26),H-58,'Scribe',true,26,'#F3A701');
    txt(M+78,H-76,'Clinical Note',false,10.5,'#BFD0EE');
-   const r1=winStr(multi?cs.length+' Cases':'Case '+c.n),r2=winStr(dr);txt(W-M-tw(r1,true,18),H-52,r1,true,18,'#FFFFFF');txt(W-M-tw(r2,false,10.5),H-70,r2,false,10.5,'#BFD0EE');
+   const r1=winStr('Case '+c.n),r2=winStr(date);txt(W-M-tw(r1,true,18),H-52,r1,true,18,'#FFFFFF');txt(W-M-tw(r2,false,10.5),H-70,r2,false,10.5,'#BFD0EE');
    ops+=`${rgb('#14D8C4')} rg 0 ${H-96} ${W} 4 re f\n`;y=H-124;
-   const meta=[];if(!multi&&c.label)meta.push(['Label / ID',c.label]);meta.push(['Date',dr]);meta.push(multi?['Cases',cs.map(x=>x.n).join(', ')]:['Case',String(c.n)]);if(S.set.dentist)meta.push(['Dentist',S.set.dentist]);if(S.set.clinic)meta.push(['Clinic',S.set.clinic]);
+   const meta=[];if(c.label)meta.push(['Label / ID',c.label]);meta.push(['Date',date]);meta.push(['Case',String(c.n)]);if(S.set.dentist)meta.push(['Dentist',S.set.dentist]);if(S.set.clinic)meta.push(['Clinic',S.set.clinic]);
    let x=M;meta.forEach(([a,b])=>{const v=String(b);const w=Math.max(tw(a,true,8.5),twA(v,false,10.5))+22;if(x+w>W-M){x=M;y-=30}txt(x,y,a.toUpperCase(),true,8,'#57627C');txtA(x,y-13,v,false,10.5);x+=w});y-=34;
-   if(!multi&&c.demo){ops+=`${rgb('#FFF3DA')} rg ${M} ${y-6} ${CW} 22 re f\n`;txt(M+8,y+1,'DEMO - fictional case, not a real patient.',true,10,'#6E4A00');y-=30}}
+   if(c.demo){ops+=`${rgb('#FFF3DA')} rg ${M} ${y-6} ${CW} 22 re f\n`;txt(M+8,y+1,'DEMO - fictional case, not a real patient.',true,10,'#6E4A00');y-=30}}
   else{ops+=`${rgb('#01113D')} rg 0 ${H-40} ${W} 40 re f\n`;ops+=pdfIcon(M,H-33,26);txt(M+34,H-25,'Dent',true,13,'#FFFFFF');txt(M+34+tw('Dent',true,13),H-25,'Scribe',true,13,'#F3A701');
-   const r=winStr(multi?dr:`Case ${c.n}  |  ${date}`);txt(W-M-tw(r,false,10),H-25,r,false,10,'#BFD0EE');y=H-68}};
+   const r=winStr(`Case ${c.n}  |  ${date}`);txt(W-M-tw(r,false,10),H-25,r,false,10,'#BFD0EE');y=H-68}};
  const newPage=()=>{pages.push(ops);header(false)};
  header(true);
- cs.forEach((cc,ci)=>{c=cc;date=dOf(c);
- if(multi){if(y<190)newPage();else if(ci)y-=6;const t=winStr('Case '+c.n+'  |  '+date+(c.demo?'  |  DEMO - fictional':''));txt(M,y,t,true,12,'#01113D');if(c.label)txtA(M+tw(t,true,12)+12,y,c.label,false,10,'#57627C');ops+=`${rgb('#14D8C4')} rg ${M} ${(y-7).toFixed(2)} ${CW} 2 re f\n`;y-=24}
- SEC.forEach((s,i)=>{const head=`${i+1}. ${s[1]}`;const body=((c.note&&c.note[s[0]])||'').trim();
-  /* clinic-system layout (approved KOC format): «   N. Heading:» blue underlined, text black on the same line, Arial 10 */
-  const FS=10,LH=14,IND=14,BLUE='#1F3FBF';const num=winStr(`${i+1}. `),hd=winStr(s[1]+':');const nw=tw(num,false,FS),hdw=tw(hd,false,FS);const hw=IND+nw+hdw+tw(' ',false,FS);
-  if(y-30<60)newPage();txt(M+IND,y,num,false,FS,'#000000');txt(M+IND+nw,y,hd,false,FS,BLUE);ops+=`${rgb(BLUE)} RG 0.6 w ${(M+IND+nw).toFixed(2)} ${(y-1.6).toFixed(2)} m ${(M+IND+nw+hdw).toFixed(2)} ${(y-1.6).toFixed(2)} l S\n`;
-  if(body){const paras=body.split(/\n+/).map(t=>t.trim()).filter(Boolean);let first=true;
-   paras.forEach(pa=>{if(hasAr(pa)){if(first){y-=LH;first=false}wrapA(pa,false,FS,CW).forEach(l=>{if(y<60)newPage();txtA(M,y,l,false,FS,'#000000',W-M);y-=LH});return}
-    const ws=pa.split(/\s+/);let line='',x0=first?M+hw:M,lim=first?CW-hw:CW;
-    const flush=()=>{if(y<60)newPage();txt(x0,y,winStr(line),false,FS,'#000000');y-=LH;line='';x0=M;lim=CW};
-    ws.forEach(w=>{const t=line?line+' '+w:w;if(line&&tw(winStr(t),false,FS)>lim)flush(),line=w;else line=t});if(line)flush();first=false})}
-  else y-=LH;
+ SEC.forEach((s,i)=>{const head=`${i+1}. ${s[1]}`;const body=((c.note&&c.note[s[0]])||'').trim();const lines=body?wrapA(body,false,10.5,CW-12):['-'];
+  if(y-34<60)newPage();
+  ops+=`${rgb('#EEF2F8')} rg ${M} ${y-7} ${CW} 21 re f\n${rgb('#0B8F84')} rg ${M} ${y-7} 3 21 re f\n`;txt(M+10,y,winStr(head),true,11,"#01113D");y-=24;
+  lines.forEach(l=>{if(y<60){newPage()}txtA(M+8,y,l,false,10.5,body?'#0B1638':'#9AA4B8',W-M-4);y-=15});
   if(i===3)(c.xr||[]).forEach((x,k)=>{const bin=IMGBIN.get(x.id);const obs=x.ok?(x.obs||'').trim():'';if(!bin&&!obs)return;
    const iw=bin?150:0,ih=bin?Math.min(130,150*x.h/x.w):0,dw=bin?ih*x.w/x.h:0;const tx=M+8+(bin?dw+14:0),tw2=W-M-tx;
    const ol=obs?wrapA(obs,false,9.5,tw2):[];const hdr=obs?`Radiograph ${k+1} - AI-assisted radiographic review, accepted by the dentist`:`Radiograph ${k+1}`;
@@ -896,7 +909,7 @@ function casePages(cs,ims){if(!Array.isArray(cs))cs=[cs];const multi=cs.length>1
    const top=y+4;if(bin){const nm='Im'+(ims.length+1);ims.push({nm,bin,w:x.w,h:x.h});ops+=`q ${dw.toFixed(2)} 0 0 ${ih.toFixed(2)} ${M+8} ${(top-ih).toFixed(2)} cm /${nm} Do Q\n${rgb('#DAE1EC')} RG 0.6 w ${M+8} ${(top-ih).toFixed(2)} ${dw.toFixed(2)} ${ih.toFixed(2)} re S\n`}
    let yy=top-9;hl.forEach(l=>{txt(tx,yy,l,true,8.5,'#0B8F84');yy-=11});yy-=2;ol.forEach(l=>{txtA(tx,yy,l,false,9.5,obs?'#0B1638':'#9AA4B8',W-M);yy-=13});
    y=Math.min(top-ih,yy)-12});
-  y-=1})});
+  y-=10});
  pages.push(ops);return pages}
 function assemblePdf(pages,ims,title,caseOf){const W=PW,H=PH,M=48;
  const n=pages.length;const footer=(i)=>{let f='';const t1=winStr('Draft generated with DentScribe. To be reviewed by the treating dentist before use.');const t2=caseOf?`${caseOf[i]}  |  Page ${i+1} of ${n}`:`Page ${i+1} of ${n}`;
@@ -913,7 +926,7 @@ function assemblePdf(pages,ims,title,caseOf){const W=PW,H=PH,M=48;
  out+=`trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R /Info ${info} 0 R >>\nstartxref\n${xr}\n%%EOF`;
  const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return new Blob([u],{type:'application/pdf'})}
 function buildPdf(c){const ims=[];return assemblePdf(casePages(c,ims),ims,'DentScribe Case '+c.n+' '+c.day)}
-function buildPdfAll(cs){const ims=[];const pages=casePages(cs,ims);return assemblePdf(pages,ims,'DentScribe '+cs.map(c=>'Case '+c.n).join(', '))}
+function buildPdfAll(cs){const ims=[],pages=[],caseOf=[];cs.forEach(c=>{casePages(c,ims).forEach(p=>{pages.push(p);caseOf.push('Case '+c.n)})});return assemblePdf(pages,ims,'DentScribe '+cs.map(c=>'Case '+c.n).join(', '),caseOf)}
 function pdfFileAll(cs){const days=[...new Set(cs.map(c=>c.day))];const nm=`DentScribe_${days.length===1?days[0]:days[0]+'_to_'+days[days.length-1]}_${cs.length}-cases.pdf`;return new File([buildPdfAll(cs)],nm,{type:'application/pdf'})}
 const pdfName=c=>`DentScribe_${c.day}_Case-${c.n}.pdf`;
 function pdfFile(c){const b=buildPdf(c);return new File([b],pdfName(c),{type:'application/pdf'})}
@@ -953,7 +966,7 @@ function settings(){const tab=(k,l)=>`<button class="${setTab===k?'on':''}" data
   <button data-act="replayIntro">${ic('film')}${T('شوف المقدمة مرة ثانية','Replay intro')}</button>
   <button data-act="aboutApp">${ic('info')}${T('عن DentScribe','About DentScribe')}</button>
   <button class="danger" data-act="wipe">${ic('trash')}${T('حذف كل البيانات','Delete all data')}</button></div>`}
- return `<section class="scr"><div class="hdr"><h1>${T('الإعدادات','Settings')}</h1></div><div class="set card"><div class="seg">${tab('general',T('عام','General'))}${tab('service',T('الخدمة','Service'))}${tab('account',T('الحساب','Account'))}</div>${body}</div></section>`}
+ return `<section class="scr"><div class="hdr"><h1>${T('الإعدادات','Settings')}</h1>${srBtn()}</div><div class="set card"><div class="seg">${tab('general',T('عام','General'))}${tab('service',T('الخدمة','Service'))}${tab('account',T('الحساب','Account'))}</div>${body}</div></section>`}
 
 /* ---------- demo (fictional) ---------- */
 const DEMO=[
@@ -982,6 +995,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-go]
  if(ds.ui){S.set.ui=ds.ui;save();render();return}
  const a=ds.act;if(!a)return;const c=getCase(curId);
  if(a==='close'){closeSheet();return}
+ if(a==='search'){openSearch();return}
  if(a==='xpAny'){const r=XPQ;XPQ=null;closeSheet();r&&r();return}
  if(a==='shqShare'||a==='shqDown'){const fs=SHQ;SHQ=null;closeSheet();if(!fs)return;if(a==='shqShare'){shareFiles(fs);return}fs.forEach((f,i)=>setTimeout(()=>download(f),i*400));toast(T('بدأ التنزيل — شيّك على مجلد التنزيلات','Download started — check your downloads'));return}
  if(a==='seenNotice'){S.seen.notice=true;save();render();return}
@@ -1094,6 +1108,65 @@ document.addEventListener('submit',e=>{if(e.target&&e.target.id==='fkgform'){e.p
 function card(){const a=acct();return `<div class="fkg-card"><b>${GT('الحساب','Account')}</b><p>${a?GT('مسجّل الدخول بـ: ','Signed in as ')+`<span dir="ltr">${es(a.email)}</span>`:GT('أنت ضيف — بياناتك محفوظة على هذا الجهاز فقط.','Guest — your data is saved on this device only.')}</p><div class="fkg-cb">${a?'':`<button class="fkg-sbtn pri" data-fkg="email2">${GT('الدخول بالبريد الإلكتروني','Sign in with email')}</button>`}<button class="fkg-sbtn" data-fkg="out">${GT('تسجيل الخروج','Sign out')}</button></div></div>`}
 return {card,show,acct,redraw:draw};})();
 FKG.isGuest=()=>{try{return localStorage.getItem('fkg_guest_dentscribe')==='1'}catch(e){return false}};
+
+/* ---------- global search ---------- */
+function srBtn(){return `<button class="iconbtn srb" data-act="search" aria-label="${T('بحث','Search')}">${ic('search')}</button>`}
+const NRM=s=>String(s==null?'':s).toLowerCase().replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776));
+const SIDX=[
+ {i:'home',a:'الرئيسية',e:'Home',k:'home start رئيسيه خدمه service',go:'home'},
+ {i:'cases',a:'الحالات',e:'Cases',k:'cases patients days حالات مرضى ايام',go:'cases'},
+ {i:'mic',a:'حالة جديدة (تسجيل)',e:'New case (record)',k:'record dictate new case mic تسجيل سجل جديد صوت مايك',go:'record'},
+ {i:'pdf',a:'التصدير PDF',e:'Export PDF',k:'export pdf share download تصدير مشاركه تنزيل نهايه اليوم end of day',go:'export'},
+ {i:'globe',a:'لغة التطبيق',e:'App language',k:'language english arabic لغه انجليزي عربي settings اعدادات',go:'settings',tab:'general'},
+ {i:'moon',a:'المظهر (ليلي / صباحي)',e:'Appearance (dark / light)',k:'theme dark light mode night ثيم ليلي مسائي صباحي وضع داكن',go:'settings',tab:'general'},
+ {i:'info',a:'الاسم',e:'Name',k:'name اسم',go:'settings',tab:'general'},
+ {i:'pdf',a:'اسم الطبيب والعيادة في الـ PDF',e:'Dentist & clinic on PDF',k:'dentist doctor clinic pdf header طبيب دكتور عياده',go:'settings',tab:'general'},
+ {i:'server',a:'الخدمة وعنوان الخادم',e:'Service & server address',k:'service server api live demo connection check خدمه خادم سيرفر اتصال مباشر تجريبي فحص',go:'settings',tab:'service'},
+ {i:'mic',a:'الاحتفاظ بالتسجيل',e:'Keep recordings',k:'keep audio recording حفظ تسجيل صوت',go:'settings',tab:'service'},
+ {i:'lock',a:'الحساب',e:'Account',k:'account login sign out logout email guest حساب دخول خروج ضيف ايميل',go:'settings',tab:'account'},
+ {i:'data',a:'أضف حالات وهمية للتجربة',e:'Add fictional demo cases',k:'demo sample test وهمي تجريبي تجربه',go:'settings',tab:'account'},
+ {i:'film',a:'شوف المقدمة',e:'Replay intro',k:'intro splash مقدمه',act:'replayIntro'},
+ {i:'info',a:'عن DentScribe',e:'About DentScribe',k:'about privacy عن خصوصيه',act:'aboutApp'},
+ {i:'trash',a:'حذف كل البيانات',e:'Delete all data',k:'delete wipe reset clear حذف مسح',go:'settings',tab:'account'}];
+let SR={q:'',all:{},hits:[]},srT=0;
+function srMark(s,ws){s=String(s||'');const n=NRM(s);if(n.length!==s.length)return es(s);const w=ws.find(x=>x&&n.includes(x));if(!w)return es(s);const i=n.indexOf(w);return es(s.slice(0,i))+'<mark>'+es(s.slice(i,i+w.length))+'</mark>'+es(s.slice(i+w.length))}
+function srSnip(t,ws){t=String(t||'').replace(/\s+/g,' ');const n=NRM(t);if(n.length!==t.length)return es(t.slice(0,90));const w=ws.find(x=>n.includes(x))||ws[0];const i=Math.max(0,n.indexOf(w));const a=Math.max(0,i-30);return (a?'…':'')+srMark(t.slice(a,a+110),ws)}
+function srDays(c){let o=c.day;try{const [y,m,d]=c.day.split('-').map(Number);const dt=new Date(y,m-1,d);o+=' '+d+'/'+m+'/'+y+' '+dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+' '+dt.toLocaleDateString('ar-KW',{weekday:'long',day:'numeric',month:'long'})}catch(e){}if(c.day===today())o+=' today اليوم';return o}
+function srRun(q){const ws=NRM(q).split(/\s+/).filter(Boolean);const out={cs:[],sec:[]};if(!ws.length)return out;
+ S.cases.forEach(c=>{const title='Case '+c.n+(c.label?' · '+c.label:'');const flds=[['t',title+' '+c.n],['d',srDays(c)]];
+  SEC.forEach(s=>flds.push(['s:'+s[0],(c.note&&c.note[s[0]])||'',s[1].split(/,| and /)[0]]));(c.xr||[]).forEach((x,k)=>flds.push(['x:'+x.id,x.obs||'','Radiograph '+(k+1)]));
+  if(c.transcript)flds.push(['tr',c.transcript,T('النص المسموع','Transcript')]);flds.push(['st',stL(c)+' '+(c.demo?'demo تجريبي':'')]);
+  const nf=flds.map(f=>NRM(f[1]));if(!ws.every(w=>nf.some(f=>f.includes(w))))return;
+  const tN=NRM(title+' '+c.n),tAll=ws.every(w=>tN.includes(w));
+  let hit=null;for(let i=2;i<flds.length;i++){if(/^[sx]:/.test(flds[i][0])&&ws.some(w=>nf[i].includes(w))){hit=i;break}}
+  const sub=hit!=null?`${es(flds[hit][2])} · ${srSnip(flds[hit][1],ws)}`:`${es(fmtDay(c.day))} · ${es(stL(c))}${c.demo?' · '+T('تجريبي','Demo'):''}`;
+  out.cs.push({r:tN.startsWith(ws[0])||NRM(c.label||'').startsWith(ws[0])?(tAll?0:1):tAll?1:2,d:c.day,n:c.n,i:'text',t:srMark(title,ws),s:sub,run:()=>srOpenCase(c.id,hit!=null?flds[hit][0]:null)})});
+ SIDX.forEach(x=>{const tt=NRM(x.a+' '+x.e),all=tt+' '+NRM(x.k);if(!ws.every(w=>all.includes(w)))return;const ti=NRM(T(x.a,x.e));
+  out.sec.push({r:ti.startsWith(ws[0])?0:ws.every(w=>tt.includes(w))?1:2,i:x.i,t:es(T(x.a,x.e)),s:x.tab?T('الإعدادات','Settings'):x.act?T('إجراء','Action'):T('قسم','Section'),run:()=>srGoSec(x)})});
+ out.cs.sort((a,b)=>a.r-b.r||(a.d<b.d?1:a.d>b.d?-1:a.n-b.n));out.sec.sort((a,b)=>a.r-b.r);return out}
+function srOpenCase(id,f){const c=getCase(id);if(!c)return;viewDay=c.day;go('case',id);if(route!=='case'||!f)return;
+ setTimeout(()=>{const el=f.startsWith('s:')?document.querySelector(`textarea[data-sec="${f.slice(2)}"]`):f.startsWith('x:')?document.querySelector(`textarea[data-xobs="${f.slice(2)}"]`):null;
+  const box=el&&el.closest('.sec,.xri');if(!box)return;box.scrollIntoView({block:'center',behavior:'smooth'});box.classList.add('srhit');setTimeout(()=>box.classList.remove('srhit'),1800)},80)}
+function srGoSec(x){if(x.tab)setTab=x.tab;if(x.go){if(x.go==='cases'||x.go==='export')viewDay=null;if(x.go==='record')recTarget=null;go(x.go)}
+ if(x.act){const b=document.createElement('button');b.dataset.act=x.act;b.hidden=true;document.body.appendChild(b);b.click();b.remove()}}
+function srRow(r,k){return `<button class="sri" data-sr="${k}"><span class="bd">${ic(r.i)}</span><span class="tx"><b dir="auto">${r.t}</b><small dir="auto">${r.s}</small></span></button>`}
+function srDraw(){const box=$('#srr');if(!box)return;const q=SR.q.trim();SR.hits=[];
+ const grp=(key,title,list)=>{if(!list.length)return '';const more=list.length>8&&!SR.all[key];const show=more?list.slice(0,8):list;
+  return `<div class="srh"><span>${title} · ${list.length}</span>${more?`<button data-srall="${key}">${T('عرض الكل','Show all')}</button>`:''}</div>`+show.map(r=>{SR.hits.push(r);return srRow(r,SR.hits.length-1)}).join('')};
+ if(!q){const quick=SIDX.filter(x=>x.go&&!x.tab).concat([{i:'gear',a:'الإعدادات',e:'Settings',go:'settings',tab:'general'}]).map(x=>({i:x.i,t:es(T(x.a,x.e)),s:T('قسم','Section'),run:()=>srGoSec(x)}));
+  const rec=dayCases().slice(-3).reverse().map(c=>({i:'text',t:es('Case '+c.n+(c.label?' · '+c.label:'')),s:`${es(fmtDay(c.day))} · ${es(stL(c))}`,run:()=>srOpenCase(c.id,null)}));
+  box.innerHTML=grp('rec',T('حالات اليوم','Today’s cases'),rec)+grp('quick',T('الأقسام','Sections'),quick);return}
+ const o=srRun(q);const h=grp('cs',T('حالاتك','Your cases'),o.cs)+grp('sec',T('الأقسام والإعدادات','Sections & settings'),o.sec);
+ box.innerHTML=h||`<div class="sre">${T(`ما لقينا شي لـ «${es(q)}»`,`Nothing found for “${es(q)}”`)}<br><small>${T('جرّب رقم الحالة أو كلمة من الملاحظة أو التاريخ','Try a case number, a word from the note, or a date')}</small></div>`}
+function openSearch(){const o=document.getElementById('dim');o&&o.remove();SR={q:'',all:{},hits:[]};const d=document.createElement('div');d.className='dim srch';d.id='dim';
+ d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${T('بحث','Search')}"><div class="srq"><input type="search" class="in" id="srIn" dir="auto" enterkeyhint="search" autocomplete="off" placeholder="${T('دوّر في DentScribe…','Search DentScribe…')}" aria-label="${T('بحث','Search')}"><button class="iconbtn" data-srx="1" aria-label="${T('إغلاق','Close')}">${ic('x')}</button></div><div class="srr" id="srr"></div></div>`;
+ d.addEventListener('click',e=>{e.stopPropagation();if(e.target===d||e.target.closest('[data-srx]')){closeSheet();return}
+  const al=e.target.closest('[data-srall]');if(al){SR.all[al.dataset.srall]=1;srDraw();return}
+  const r=e.target.closest('[data-sr]');if(r){const h=SR.hits[+r.dataset.sr];closeSheet();h&&h.run()}});
+ const inp=d.querySelector('#srIn');inp.addEventListener('input',()=>{clearTimeout(srT);srT=setTimeout(()=>{SR.q=inp.value;SR.all={};srDraw()},120)});
+ inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(srT);SR.q=inp.value;srDraw();const h=SR.hits[0];if(h&&SR.q.trim()){closeSheet();h.run()}}});
+ document.body.appendChild(d);srDraw();setTimeout(()=>inp.focus(),30)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.dim.srch'))closeSheet()});
 
 applyPrefs();checkService();
 if(new URLSearchParams(location.search).has('nosplash')){splashOn=false;afterSplash()}else{render();splash()}
